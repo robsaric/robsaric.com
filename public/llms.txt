@@ -2,14 +2,14 @@
 
 > Rob Saric is the co-founder and CEO of Caretrics in Ottawa. He writes about the decisions behind his projects, including the ones he would make differently.
 
-Rob co-founded Caretrics, which helps clinic teams track missed follow-ups and unpaid claims. Togetheren offers early access for hosts of in-person communities. SkillNav is in development, with a founder-assisted pilot for consultants preparing for client meetings and reviewing follow-up drafts.
+Rob co-founded Caretrics, which helps clinic teams track missed follow-ups and unpaid claims. Togetheren offers early access for hosts of in-person communities. CRXO helps software teams answer buyers’ questions about how their products handle AI data.
 
 ## Pages
 
 - [Home](https://robsaric.com/): personal perspective, selected writing, current work and contact.
 - [Writing](https://robsaric.com/writing/): recent field notes and selected earlier essays. Original dates remain visible.
 - [Toolbox](https://robsaric.com/toolbox/): four guides to drafting in your own voice, reviewing dashboards, finding delays in a service and updating Attio from meeting notes.
-- [What I'm building](https://robsaric.com/building/): the people and work behind Caretrics, Togetheren and SkillNav.
+- [What I'm building](https://robsaric.com/building/): the people and work behind Caretrics, Togetheren and CRXO.
 - [About](https://robsaric.com/about/): background, building companies, parenting, mentoring and the questions behind Rob's work.
 - [Archive](https://robsaric.com/archive/): earlier writing from 2009 to 2019, kept as written.
 - [Contact](https://robsaric.com/contact/): rob@caretrics.com
@@ -35,5 +35,6 @@ Rob co-founded Caretrics, which helps clinic teams track missed follow-ups and u
 - [LinkedIn](https://www.linkedin.com/in/robertsaric/)
 - [Caretrics](https://caretrics.com)
 - [Togetheren](https://www.togetheren.com/)
-- [SkillNav](https://www.skillnav.com/)
+- [CRXO](https://crxo.com/)
+- [ClinicOperations](https://www.clinicoperations.com/): Rob Saric and Kate Giesbrecht’s podcast about running clinics. Rob and Raj are preparing a separate series about building AI products and the work behind CRXO.
 - [Site source](https://github.com/robsaric/robsaric.com)

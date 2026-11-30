@@ -1,5 +1,7 @@
 # Rob Saric's personal website
 
+November 30: Rob asked to feature CRXO in SkillNav’s place on the personal site. Caretrics remains the lead project. Togetheren and CRXO sit beside it in the project list. The CRXO example covers a buyer asking whether an AI provider keeps what people type.
+
 November 23: Rob approved the homepage identity “Co-founder & CEO of Caretrics · Ottawa” above “I build software that helps good people run better businesses.” The introduction describes unpaid claims and who followed up, then points to Rob’s writing about decisions he would make differently. The button leads to Building.
 
 November 22: Rob asked for a broader homepage introduction and the current Togetheren description on Building. The homepage introduces his work in youth sports and clinic operations, then links to his current projects. On Building, Caretrics retains its clinic follow-up example. Togetheren offers early access for hosts of in-person groups, and SkillNav is in development with a founder-assisted client meeting pilot. These descriptions follow the projects’ public sites and supersede the October studio and offer-testing descriptions.

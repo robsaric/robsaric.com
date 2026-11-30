@@ -51,24 +51,25 @@ export const EDITORIAL = {
       link: 'Visit Togetheren',
       href: SITE.togetherenUrl,
     },
-    skillnav: {
-      name: 'SkillNav',
-      status: 'In development · Founder-assisted pilot',
-      body: 'For consultants. Turn client meeting notes into a follow-up you can review before the next call.',
-      link: 'See the SkillNav pilot',
-      href: SITE.skillnavUrl,
+    crxo: {
+      name: 'CRXO',
+      status: 'AI security',
+      body: 'For software teams selling to larger companies. Show a buyer how your product handles AI data.',
+      link: 'Visit CRXO',
+      href: SITE.crxoUrl,
     },
   },
   building: {
     title: 'What I’m building',
-    description: 'Rob Saric’s current projects include Caretrics for clinic teams, Togetheren for in-person groups and the SkillNav pilot for consultants.',
+    description: 'Rob Saric’s work on unpaid clinic claims at Caretrics, in-person gatherings at Togetheren and AI security reviews at CRXO.',
     heading: 'What I’m building.',
-    lead: 'Caretrics is for people who run clinics. Togetheren is for people who bring a group together in person. With SkillNav, the work starts with a client meeting.',
+    lead: 'Caretrics is for people who run clinics. Togetheren is for people who bring a group together in person. At CRXO, I’m working on the questions buyers ask before they trust a product with their data.',
     whyLink: 'Why this work',
     caretrics: {
       heading: 'What happens after you spot the problem?',
       problem: 'An unpaid claim on a report is a starting point. Someone still needs to find out what happened, record the conversation and decide when to follow up.',
       approach: 'Caretrics helps clinic teams find that work and keep the records and next steps together. Staff make the calls, record what happened and decide what comes next.',
+      show: 'Kate Giesbrecht and I host ClinicOperations. We ask the people running health and wellness clinics to walk us through one process their team relies on.',
       thinkingHeading: 'Easier to build doesn’t mean worth building.',
       thinking: [
         'I believe AI will make building software less of an advantage on its own. Understanding the work, earning people’s trust and taking responsibility for the result will matter more. I learned the hard part at Athlete Builder: loving a product doesn’t make its economics work. AI can help you build that mistake faster.',
@@ -90,9 +91,10 @@ export const EDITORIAL = {
       heading: 'When’s the next walk?',
       body: 'Say you’re getting a few people together for a Sunday walk. You pick a time and a trailhead, share an invitation and see who can make it. After the walk, you can keep a private note about what worked and set a date for the next one.',
     },
-    skillnav: {
-      heading: 'What did we agree to on that call?',
-      body: 'In the pilot, a consultant brings notes from a client meeting. SkillNav helps draft what was agreed, what’s still open and what to bring up next time. The consultant reviews the draft before anything is shared.',
+    crxo: {
+      heading: 'Does your AI provider keep what I type?',
+      body: 'A buyer can ask that in one line. Answering it can take an engineer who knows the code and someone who knows the contract. CRXO checks how the product is configured and flags where the team needs more evidence before it answers.',
+      show: 'Raj and I are putting together a podcast for founders building products with AI. We’ll use questions like this one to talk through the decisions behind CRXO.',
     },
     closingHeading: 'Building something of your own?',
     closingBody: 'I share the work as it develops: decisions, mistakes, useful discoveries. Follow along, or tell me about a problem your team knows too well.',

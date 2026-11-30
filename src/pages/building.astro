@@ -9,13 +9,14 @@ import followupMobile from '../assets/images/caretrics-followup-demo-mobile.webp
 import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
 const B = E.building;
-const otherProjects = ['togetheren', 'skillnav'] as const;
+const otherProjects = ['togetheren', 'crxo'] as const;
 ---
 <BaseLayout title={B.title} description={B.description} theme="warm">
   <section class="building-intro wrap" aria-labelledby="building-title">
     <h1 id="building-title">{B.heading}</h1>
     <p class="lead">{B.lead}</p>
-    <nav class="intro-links" aria-label={B.title}>
+    <!-- Older project bookmarks land on the current project directory. -->
+    <nav id="skillnav" class="intro-links" aria-label={B.title}>
       {Object.entries(E.work).map(([id, project]) => (
         <a class="text-link" href={`#${id}`}>{project.name}<Arrow /></a>
       ))}
@@ -47,7 +48,11 @@ const otherProjects = ['togetheren', 'skillnav'] as const;
       </div>
       <div class="thinking">
         <h3>{B.caretrics.thinkingHeading}</h3>
-        <div>{B.caretrics.thinking.map(paragraph => <p>{paragraph}</p>)}</div>
+        <div>
+          {B.caretrics.thinking.map(paragraph => <p>{paragraph}</p>)}
+          <p>{B.caretrics.show}</p>
+          <a class="text-link" href={SITE.clinicOperations.href}>{SITE.clinicOperations.label}<Arrow diagonal /></a>
+        </div>
       </div>
     </section>
 
@@ -59,6 +64,7 @@ const otherProjects = ['togetheren', 'skillnav'] as const;
         </header>
         <h3>{B[id].heading}</h3>
         <p>{B[id].body}</p>
+        {id === 'crxo' && <p>{B.crxo.show}</p>}
         <a class="text-link" href={E.work[id].href}>{E.work[id].link}<Arrow diagonal /></a>
       </section>
     ))}
@@ -89,7 +95,7 @@ const otherProjects = ['togetheren', 'skillnav'] as const;
   h2 { margin: 0 0 24px; font-size: clamp(2rem, 3.2vw, 2.75rem); line-height: 1.15; }
   h3 { margin: 0 0 20px; font-size: clamp(1.75rem, 2.8vw, 2.4rem); line-height: 1.16; text-wrap: balance; }
   p { max-width: 68ch; margin: 0 0 20px; font-size: 18px; line-height: 1.75; }
-  #projects, #caretrics, #togetheren, #skillnav, #why { scroll-margin-top: 24px; }
+  #projects, #caretrics, #togetheren, #crxo, #skillnav, #why { scroll-margin-top: 24px; }
   .caretrics-project { padding-block: 28px 64px; border-top: 1px solid var(--rule); }
   .project-identity { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; margin-bottom: 28px; }
   .project-identity h2 { margin: 0; }

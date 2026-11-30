@@ -9,7 +9,7 @@ export const SITE = {
   name: 'Rob Saric',
   title: `Rob Saric · ${OG_SITE_CARD.heading}`,
   description:
-    'Rob Saric is the co-founder and CEO of Caretrics in Ottawa. Read about his work on Caretrics, Togetheren and SkillNav and the decisions behind those projects.',
+    'Rob Saric is the co-founder and CEO of Caretrics in Ottawa. He writes about the decisions behind Caretrics, Togetheren and CRXO.',
   url: 'https://robsaric.com',
   locale: 'en',
   author: {
@@ -18,10 +18,9 @@ export const SITE = {
     location: 'Ottawa',
   },
   caretricsUrl: 'https://caretrics.com',
-  /** Switch both values only after the public Clinic Operations site is checked. */
   clinicOperations: {
-    href: '/contact/',
-    label: 'Talk with me about clinic operations →',
+    href: 'https://www.clinicoperations.com/',
+    label: 'Visit ClinicOperations',
   },
   /**
    * Hero CTA destination (Rob, 2026-08-24): the product explainer continues
@@ -30,7 +29,7 @@ export const SITE = {
    */
   caretricsProductUrl: 'https://caretrics.com/product',
   togetherenUrl: 'https://www.togetheren.com/',
-  skillnavUrl: 'https://www.skillnav.com/',
+  crxoUrl: 'https://crxo.com/',
   unpluggedCanadaUrl: 'https://www.unpluggedcanada.com/',
   email: 'rob@caretrics.com',
   links: {
