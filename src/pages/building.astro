@@ -48,7 +48,11 @@ const otherProjects = ['togetheren', 'crxo'] as const;
       </div>
       <div class="thinking">
         <h3>{B.caretrics.thinkingHeading}</h3>
-        <div>{B.caretrics.thinking.map(paragraph => <p>{paragraph}</p>)}</div>
+        <div>
+          {B.caretrics.thinking.map(paragraph => <p>{paragraph}</p>)}
+          <p>{B.caretrics.show}</p>
+          <a class="text-link" href={SITE.clinicOperations.href}>{SITE.clinicOperations.label}<Arrow diagonal /></a>
+        </div>
       </div>
     </section>
 
@@ -60,6 +64,7 @@ const otherProjects = ['togetheren', 'crxo'] as const;
         </header>
         <h3>{B[id].heading}</h3>
         <p>{B[id].body}</p>
+        {id === 'crxo' && <p>{B.crxo.show}</p>}
         <a class="text-link" href={E.work[id].href}>{E.work[id].link}<Arrow diagonal /></a>
       </section>
     ))}

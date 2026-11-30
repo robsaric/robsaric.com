@@ -18,10 +18,9 @@ export const SITE = {
     location: 'Ottawa',
   },
   caretricsUrl: 'https://caretrics.com',
-  /** Switch both values only after the public Clinic Operations site is checked. */
   clinicOperations: {
-    href: '/contact/',
-    label: 'Talk with me about clinic operations →',
+    href: 'https://www.clinicoperations.com/',
+    label: 'Visit ClinicOperations',
   },
   /**
    * Hero CTA destination (Rob, 2026-08-24): the product explainer continues
