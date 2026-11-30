@@ -46,7 +46,7 @@ const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name
   </section>
   <Connect newsletterOnly />
   <section id="work" class="work wrap" aria-labelledby="work-title">
-    <h2 id="work-title">{E.building.heading}</h2>
+    <h2 id="work-title"><span id="skillnav">{E.building.heading}</span></h2>
     <ul class="project-list">
       {Object.entries(E.work).map(([id, project]) => (
         <li id={id}>
