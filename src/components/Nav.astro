@@ -11,7 +11,7 @@ const links = [
   { label: UI.nav.about, href: '/about/' },
   { label: UI.nav.work, href: '/building/' },
 ];
-const current = (href: string) => Astro.url.pathname.startsWith(href) || (href === '/writing/' && Astro.url.pathname.startsWith('/field-notes/'));
+const current = (href: string) => Astro.url.pathname.startsWith(href);
 ---
 <header class="site-nav">
   <div class="site-nav__inner">

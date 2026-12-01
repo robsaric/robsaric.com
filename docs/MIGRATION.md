@@ -20,6 +20,10 @@ Redirect source of truth: `src/data/legacy-redirects.mjs`, consumed by `astro.co
 
 Why `/archive/` and not the same root slugs: keeping 38 root-level slugs alongside the new routes would make the root namespace permanently hostage to 2009 titles. A single 301 hop is the standard cost. Do not add a second hop later (never redirect `/archive/x` somewhere else).
 
+## Essay addresses
+
+Publish new essays at `/writing/short-descriptive-slug/`. Keep the publication and revision dates in frontmatter. The published October 2026 essays have a permanent 301 from each dated `/field-notes/` address, including the links on the GitHub profile. The pairs in `src/data/essay-urls.mjs` also preserve the original RSS identifiers and share image addresses.
+
 ## Importing the posts
 
 `pnpm import:legacy` (script: `scripts/import-legacy.mjs`) does the following, idempotently:

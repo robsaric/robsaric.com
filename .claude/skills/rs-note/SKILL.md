@@ -10,9 +10,7 @@ neither a gate nor the author can see.
 
 ## 1. Write the file
 
-`src/content/notes/YYYY-MM-DD-slug.md`. The filename without the extension **is** the slug and the
-URL: `/field-notes/<slug>/`, trailing slash always. The date prefix should match the `date` field;
-nothing enforces this.
+For new essays, use `src/content/notes/short-descriptive-slug.md` or `.mdx`. The filename sets the permanent address, `/writing/short-descriptive-slug/`. Keep it stable when the title changes. The three migrated essays retain their original source filenames and share cards.
 
 ## 2. Fill the frontmatter against `src/content.config.ts`
 
@@ -21,7 +19,7 @@ nothing enforces this.
 | `title` | Sentence case. The claim, not a label. |
 | `summary` | Schema allows 220. **This is the card body and the RSS description**, and it is the meta description fallback, which clamps at 155 (`src/lib/seo.ts`). Over 155, set `description` too. |
 | `type` | `Field note` \| `Shipped` \| `Changed my mind` (`NOTE_TYPES`) |
-| `date` | `YYYY-MM-DD`, matches the filename prefix |
+| `date` | `YYYY-MM-DD`, the publication date beside the byline |
 | `tags` | At least one, from `NOTE_TAGS` in `src/data/filters.ts`. Tags drive the filter pills, which now derive from tags actually present. |
 | `stage` | `-1` if not about a stage, else `0..4` per `src/data/stages.ts`. **Never `0` (Found)**: section 02 says Caretrics does not measure Found, so a Found note contradicts the homepage. |
 | `meta` | Card footer. Convention is `<Stage> · <first tag>`. Falls back to that automatically, so set it only to override. |
@@ -132,12 +130,12 @@ warning your change adds is yours.** Read it, do not wave it through on a green 
 
 ## 11. Confirm it actually shipped
 
-`pnpm check:notes` covers the draft trap, the date prefix, the slug-clean filename, the 155 clamp,
+`pnpm check:notes` covers the draft trap, the undated URL, the slug-clean filename, the 155 clamp,
 the stage/meta agreement, and the OG card (present and 1200x630). Confirm the rest by eye:
 
 ```
-ls dist/client/field-notes/<slug>/index.html
-grep -o 'href="/field-notes/[^"]*"' dist/client/index.html
+ls dist/client/writing/<slug>/index.html
+grep -o 'href="/writing/[^"]*"' dist/client/index.html
 grep -o '<link>[^<]*</link>' dist/client/rss.xml
 ```
 

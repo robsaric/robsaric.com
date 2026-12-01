@@ -315,7 +315,7 @@ export const COPY = {
   },
   pages: {
     fieldNotes: {
-      /** The URL stays /field-notes/ and the card type stays "Field note"; only the surfaces rename. */
+      /** The card type remains "Field note". */
       title: 'My notes',
       intro: 'What I am learning about clinic operations, building software, and using AI in real work. Some are observations. Some are decisions I have changed my mind about.',
       description: 'Notes from Rob Saric on clinic operations, software, AI, and what he is learning while building Caretrics.',

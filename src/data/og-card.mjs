@@ -41,8 +41,8 @@ export const OG_TOOLBOX = {
 
 /** Card-only editorial strings. Page titles come from the built page's own heading. */
 export const OG_EDITORIAL = {
-  dashboardSlug: '2026-10-19-are-dashboards-dead',
-  analogSlug: '2026-10-18-building-with-ai-and-life-beyond-the-feed',
+  dashboardPath: '/writing/what-should-a-dashboard-do/',
+  analogPath: '/writing/i-want-my-analog-life-back/',
   archiveSection: 'From the archive',
   essaySection: 'An essay by Rob Saric',
   writingSection: '',

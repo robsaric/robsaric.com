@@ -59,7 +59,7 @@ Rob approved publication of both October 18 essays and the dashboard replacement
 
 ## Write a field note
 
-Add `src/content/notes/YYYY-MM-DD-slug.md`:
+Use a short, descriptive filename such as `src/content/notes/does-my-ai-provider-keep-prompts.md`. This produces `/writing/does-my-ai-provider-keep-prompts/`. Keep the filename stable after publication. Use `date` for publication and `updated` for a substantive revision.
 
 ```md
 ---

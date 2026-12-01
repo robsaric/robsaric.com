@@ -3,6 +3,7 @@ import type { APIContext } from 'astro';
 import { EDITORIAL } from '../data/editorial';
 import { SITE } from '../data/site';
 import { UI } from '../data/ui';
+import { migratedEssays } from '../data/essay-urls.mjs';
 import {
   getPublishedNotes,
   noteHref,
@@ -20,6 +21,10 @@ export async function GET(context: APIContext) {
       pubDate: entry.data.date,
       description: entry.data.summary,
       link: noteHref(entry),
+      // Feed readers identify existing issues by their original absolute URL.
+      customData: migratedEssays.has(entry.id)
+        ? `<guid isPermaLink="true">${new URL(`/field-notes/${entry.id}/`, SITE.url).href}</guid>`
+        : undefined,
     })),
   });
 }

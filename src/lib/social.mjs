@@ -1,8 +1,15 @@
+import { migratedEssays } from '../data/essay-urls.mjs';
+
+const originalIds = new Map(Array.from(migratedEssays, ([id, slug]) => [slug, id]));
+
 /** Deterministic card paths shared by the page layout and the build-time renderer. */
 export function socialImagePath(pathname) {
   const path = pathname.replace(/^\/+|\/+$/g, '');
   if (!path) return '/og-default.png';
-  if (path.startsWith('field-notes/')) return `/og/notes/${path.slice(12)}.png`;
+  if (path.startsWith('writing/')) {
+    const slug = path.slice('writing/'.length);
+    return `/og/notes/${originalIds.get(slug) ?? slug}.png`;
+  }
   return `/og/pages/${path.replaceAll('/', '--')}.png`;
 }
 

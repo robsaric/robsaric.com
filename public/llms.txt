@@ -19,9 +19,9 @@ Rob co-founded Caretrics, which helps clinic teams track missed follow-ups and u
 
 ## Selected writing
 
-- [Help me know what to ask next.](https://robsaric.com/field-notes/2026-10-18-small-teams-deserve-their-time-back/): what an early Caretrics tool taught Rob about helping people know where to start, and which question to ask next.
-- [I want my analog life back.](https://robsaric.com/field-notes/2026-10-18-building-with-ai-and-life-beyond-the-feed/): useful AI, control of our time and room for life away from screens.
-- [What should a dashboard do?](https://robsaric.com/field-notes/2026-10-19-are-dashboards-dead/): a dashboard should remember what you decided, help you follow through and give you something to learn from at the next review.
+- [Help me know what to ask next.](https://robsaric.com/writing/help-me-know-what-to-ask-next/): what an early Caretrics tool taught Rob about helping people know where to start, and which question to ask next.
+- [I want my analog life back.](https://robsaric.com/writing/i-want-my-analog-life-back/): useful AI, control of our time and room for life away from screens.
+- [What should a dashboard do?](https://robsaric.com/writing/what-should-a-dashboard-do/): a dashboard should remember what you decided, help you follow through and give you something to learn from at the next review.
 
 ## Toolbox
 

@@ -10,8 +10,7 @@
  *      `src/lib/seo.ts` clamps at 155, so it silently truncates in search.
  *   3. A `summary` over 155 with no `description`, which truncates the same way
  *      because summary is the fallback.
- *   4. A filename date prefix that disagrees with the `date` field. The filename
- *      is the permanent URL; the field drives the ordering and the byline.
+ *   4. A dated or duplicate essay slug. Dates belong in the byline and metadata.
  *   5. A `meta` string whose stage name disagrees with the `stage` index, so the
  *      card footer and the five-dot rail tell the reader different things.
  *   6. A published note without its 1200x630 OG share card in public/og/notes/,
@@ -23,11 +22,12 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { frontmatter, isDraft } from './lib/frontmatter.mjs';
+import { essaySlug } from '../src/data/essay-urls.mjs';
+import { socialImagePath } from '../src/lib/social.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const NOTES_DIR = join(ROOT, 'src', 'content', 'notes');
 const DIST = join(ROOT, 'dist', 'client');
-const OG_DIR = join(ROOT, 'public', 'og', 'notes');
 
 /** Keep in step with DESCRIPTION_LIMIT in src/lib/seo.ts. */
 const DESCRIPTION_LIMIT = 155;
@@ -72,6 +72,7 @@ const noteFiles = existsSync(NOTES_DIR)
   ? readdirSync(NOTES_DIR).filter((name) => /\.mdx?$/u.test(name))
   : [];
 
+const seenSlugs = new Set();
 for (const name of noteFiles) {
   const where = `src/content/notes/${name}`;
   const data = frontmatter(readFileSync(join(NOTES_DIR, name), 'utf8'));
@@ -80,26 +81,20 @@ for (const name of noteFiles) {
     continue;
   }
 
-  const prefix = /^(\d{4}-\d{2}-\d{2})-/u.exec(name);
-  if (!prefix) {
-    fail(where, 'filename must start with YYYY-MM-DD-, it is the permanent URL');
-  } else if (data.date && data.date !== prefix[1]) {
-    fail(where, `filename date ${prefix[1]} does not match date: ${data.date}`);
-  }
-
-  // The URL and the OG card path both come from Astro's entry.id, which is the
-  // filename run through github-slugger (or a frontmatter `slug`, which the
-  // schema then silently strips). A stem that is not already a clean slug
-  // diverges from its id: the page ships /og/notes/<slugified>.png while the
-  // generator wrote <raw>.png, and the og:image 404s with the gate green. An
-  // already-clean stem passes through the slugger unchanged, so requiring one
-  // pins filename == entry.id and keeps every derived path honest.
   const stem = name.replace(/\.mdx?$/u, '');
-  if (!/^[a-z0-9-]+$/u.test(stem)) {
-    fail(where, `filename stem "${stem}" must be a clean slug (lowercase a-z, 0-9, hyphens): Astro slugifies the id and every URL derived from it would diverge from this file`);
+  const filenameDate = /^(\d{4}-\d{2}-\d{2})-/u.exec(stem)?.[1];
+  if (filenameDate && data.date && data.date !== filenameDate) {
+    fail(where, `filename date ${filenameDate} does not match date: ${data.date}`);
   }
+  const slug = essaySlug(stem);
+  const href = `/writing/${slug}/`;
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(slug) || /^\d{4}-\d{2}-\d{2}(?:-|$)/u.test(slug) || slug === 'index') {
+    fail(where, 'use an undated, lowercase essay slug with words separated by hyphens');
+  }
+  if (seenSlugs.has(slug)) fail(where, `duplicate essay URL ${href}`);
+  seenSlugs.add(slug);
   if (data.slug !== undefined) {
-    fail(where, 'frontmatter `slug` is not allowed: it silently rewrites entry.id away from the filename, and the filename is the permanent URL');
+    fail(where, 'frontmatter `slug` overrides the entry ID used for routes and share cards');
   }
 
   if (data.description && data.description.length > DESCRIPTION_LIMIT) {
@@ -135,9 +130,11 @@ for (const name of noteFiles) {
   // 6. A published note without its OG share card. The page still builds and
   //    ships pointing at a PNG that 404s, so every share falls back to no image.
   if (!isDraft(data)) {
-    const size = pngSize(join(OG_DIR, `${stem}.png`));
+    if (!existsSync(join(DIST, href, 'index.html'))) fail(where, `published essay missing at ${href}`);
+    const image = socialImagePath(href);
+    const size = pngSize(join(ROOT, 'public', image));
     if (!size) {
-      fail(where, `published note has no OG card at public/og/notes/${stem}.png. Run \`pnpm generate:og\` and commit the PNG.`);
+      fail(where, `published note has no OG card at public${image}. Run \`pnpm generate:og\` and commit the PNG.`);
     } else if (size.width !== 1200 || size.height !== 630) {
       fail(where, `OG card is ${size.width}x${size.height}, must be 1200x630. Re-run \`pnpm generate:og\`.`);
     }
@@ -146,11 +143,10 @@ for (const name of noteFiles) {
   // Review mode has a separate output directory. The deployable build must
   // never contain a draft route or advertise one in the homepage/index/feed.
   if (isDraft(data) && existsSync(DIST)) {
-    const href = `/field-notes/${stem}/`;
-    if (existsSync(join(DIST, 'field-notes', stem, 'index.html'))) {
+    if (existsSync(join(DIST, href, 'index.html'))) {
       fail(where, 'draft route is present in the production build');
     }
-    for (const surface of ['index.html', 'field-notes/index.html', 'rss.xml', 'sitemap-0.xml']) {
+    for (const surface of ['index.html', 'writing/index.html', 'rss.xml', 'sitemap-0.xml']) {
       const file = join(DIST, surface);
       if (existsSync(file) && readFileSync(file, 'utf8').includes(href)) {
         fail(where, `draft is linked from production ${surface}`);

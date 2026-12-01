@@ -59,7 +59,7 @@ src/
   assets/images/        rob-portrait.jpg (hero) rob-hiking.jpg; legacy assets retained
   components/           Nav, Footer, Arrow, ReadingList, WorkingSketch, Connect; legacy components retained
   layouts/              BaseLayout.astro (head, skip link, nav, footer), ArticleLayout.astro
-  pages/                index, building, field-notes/{index,[slug]}, principles, about, how-i-counted, archive/{index,[slug]}, contact, 404, rss.xml.ts
+  pages/                index, building, writing/{index,[slug]}, principles, about, how-i-counted, archive/{index,[slug]}, contact, 404, rss.xml.ts
   content/notes/        field notes (md/mdx)
   content/archive/      imported legacy posts
   data/                 editorial.ts ui.ts site.ts evidence-steps.ts stages.ts principles.ts filters.ts now.ts legacy-redirects.mjs og-card.mjs toolbox-collection.mjs

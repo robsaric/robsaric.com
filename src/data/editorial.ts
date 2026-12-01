@@ -14,8 +14,9 @@ export const EDITORIAL = {
     intro: 'Notes on building things, working with people, and changing my mind. Some from this week’s work. Some I’ve been turning over for years.',
     pageTitle: 'Writing',
     pageDescription: 'Essays by Rob Saric on small teams, useful AI, building companies and making room for life beyond the screen.',
-    featuredHref: '/field-notes/2026-10-19-are-dashboards-dead/',
-    supportingHref: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/',
+    featuredHref: '/writing/what-should-a-dashboard-do/',
+    analogHref: '/writing/i-want-my-analog-life-back/',
+    supportingHref: '/writing/help-me-know-what-to-ask-next/',
     readEssay: 'Read the essay',
     pageHeading: 'Writing',
     pageIntro: 'Essays on building companies, making sense of AI, and life outside work.',
@@ -143,7 +144,7 @@ export const EDITORIAL = {
     action: 'Send me the next essay',
     cadence: 'Confirm your email, then hear from me when I have something worth sharing. Unsubscribe whenever you like.',
     sample: 'Read an essay first',
-    sampleHref: '/field-notes/2026-10-19-are-dashboards-dead/',
+    sampleHref: '/writing/what-should-a-dashboard-do/',
     follow: 'Or follow on LinkedIn',
   },
   article: {
@@ -174,27 +175,27 @@ export const EARLIER_WRITING = [
 // Ordered editorial choices. Later choices are used only when an earlier one
 // is unavailable in this build, including when the chosen essay is a draft.
 export const NEXT_READS: Record<string, readonly { href: string; reason: string }[]> = {
-  '/field-notes/2026-10-18-small-teams-deserve-their-time-back/': [
-    { href: '/field-notes/2026-10-19-are-dashboards-dead/', reason: 'Once you decide what needs attention, how do you learn whether the work helped?' },
+  '/writing/help-me-know-what-to-ask-next/': [
+    { href: '/writing/what-should-a-dashboard-do/', reason: 'Once you decide what needs attention, how do you learn whether the work helped?' },
     { href: '/archive/great-systems-need-to-create-flow/', reason: 'An earlier look at designing around the person using the system.' },
   ],
-  '/field-notes/2026-10-18-building-with-ai-and-life-beyond-the-feed/': [
-    { href: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/', reason: 'Why useful software gives you somewhere to begin.' },
+  '/writing/i-want-my-analog-life-back/': [
+    { href: '/writing/help-me-know-what-to-ask-next/', reason: 'Why useful software gives you somewhere to begin.' },
     { href: '/archive/great-systems-need-to-create-flow/', reason: 'An earlier look at designing for flow, and what makes an experience worth having.' },
   ],
-  '/field-notes/2026-10-19-are-dashboards-dead/': [
-    { href: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/', reason: 'How an insight helps you reach the next question worth asking.' },
+  '/writing/what-should-a-dashboard-do/': [
+    { href: '/writing/help-me-know-what-to-ask-next/', reason: 'How an insight helps you reach the next question worth asking.' },
   ],
   '/archive/building-a-startup-requires-self-awareness/': [
-    { href: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/', reason: 'What an early Caretrics tool taught me about where people need to start.' },
+    { href: '/writing/help-me-know-what-to-ask-next/', reason: 'What an early Caretrics tool taught me about where people need to start.' },
     { href: '/archive/treat-contractors-well/', reason: 'How the way you work with others shapes what you build.' },
   ],
   '/archive/treat-contractors-well/': [
-    { href: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/', reason: 'Meeting people where they are when you build for them.' },
+    { href: '/writing/help-me-know-what-to-ask-next/', reason: 'Meeting people where they are when you build for them.' },
     { href: '/archive/great-systems-need-to-create-flow/', reason: 'Designing systems around the people who use them.' },
   ],
   '/archive/great-systems-need-to-create-flow/': [
-    { href: '/field-notes/2026-10-18-building-with-ai-and-life-beyond-the-feed/', reason: 'A question I’m asking now: when should a useful product let us leave?' },
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'A question I’m asking now: when should a useful product let us leave?' },
     { href: '/archive/building-a-startup-requires-self-awareness/', reason: 'Looking more closely at our own limits as builders.' },
   ],
   // Added 2026-11-14 for the archive posts that appear most in search, by
@@ -203,14 +204,14 @@ export const NEXT_READS: Record<string, readonly { href: string; reason: string 
   // The Alan Turing post (23) has no next read on purpose: no current essay
   // connects honestly to a post about persecution and staying true to yourself.
   '/archive/7-of-the-most-extraordinary-people-you-probably-do-not-know-but-should/': [
-    { href: '/field-notes/2026-10-18-building-with-ai-and-life-beyond-the-feed/', reason: 'What should the tools we build give back to the people who use them?' },
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'What should the tools we build give back to the people who use them?' },
   ],
   '/archive/entering-beast-mode/': [
-    { href: '/field-notes/2026-10-18-building-with-ai-and-life-beyond-the-feed/', reason: 'When a team finishes sooner, who decides what happens to the time it saves?' },
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'When a team finishes sooner, who decides what happens to the time it saves?' },
     { href: '/archive/building-a-startup-requires-self-awareness/', reason: 'Looking more closely at our own limits as builders.' },
   ],
   '/archive/great-coders-are-artists/': [
-    { href: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/', reason: 'Designing software around where the person using it is starting.' },
+    { href: '/writing/help-me-know-what-to-ask-next/', reason: 'Designing software around where the person using it is starting.' },
     { href: '/archive/great-systems-need-to-create-flow/', reason: 'Designing systems around the people who use them.' },
   ],
 };
