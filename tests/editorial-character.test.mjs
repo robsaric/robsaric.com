@@ -2,27 +2,27 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeInkCharacters } from '../src/lib/editorial-character.ts';
 
-function setup(variant = 'runner', reduced = false, still = false) {
+function setup(variant = 'runner', reduced = false, still = false, sprite = '/illustrations/rob-ink/runner-glance.webp') {
   let clock = 0, id = 0, observer;
   const scheduled = new Map(), timers = new Map(), events = new Map(), buttonEvents = new Map();
   const pose = { style: { setProperty(k,v) { this[k]=v; } }, clientWidth: 128 };
   const stage = { clientWidth: 280 };
   const button = { hidden: true, dataset: {}, setAttribute(k,v) { this[k]=v; }, addEventListener(k,v) { buttonEvents.set(k,v); } };
-  const scene = { dataset: { inkCharacter: variant }, hasAttribute: () => still,
+  const scene = { dataset: { inkCharacter: variant, sprite }, hasAttribute: () => still,
     querySelector: name => name === '[data-ink-pose]' ? pose : name === '.ink-stage' ? stage : variant === 'runner' ? button : null };
   const preference = { matches: reduced, addEventListener: (k,v) => events.set('preference:'+k,v) };
   const document = { hidden: false, documentElement: { dataset: { appearance: 'day' } }, querySelectorAll: () => [scene], addEventListener: (k,v) => events.set(k,v) };
   const window = { addEventListener: (k,v) => events.set(k,v), setTimeout: (cb,ms) => { timers.set(++id,{cb,ms}); return id; } };
   const globals = { document, window, performance: { now: () => clock }, matchMedia: () => preference,
     requestAnimationFrame: cb => { scheduled.set(++id,cb); return id; }, cancelAnimationFrame: id => scheduled.delete(id), clearTimeout: id => timers.delete(id),
-    Image: class { set src(_) { this.onload(); } },
+    Image: class { set src(url) { events.set('preloaded', url); this.onload(); } },
     IntersectionObserver: class { constructor(cb) { observer=cb; } observe() {} },
   };
   window.IntersectionObserver = globals.IntersectionObserver;
   const saved = Object.fromEntries(Object.keys(globals).map(k => [k,Object.getOwnPropertyDescriptor(globalThis,k)]));
   for (const [key,value] of Object.entries(globals)) Object.defineProperty(globalThis,key,{ configurable: true, writable: true, value });
   initializeInkCharacters({ pause: 'Pause runner animation', resume: 'Resume runner animation' });
-  return { pose, scene, button, document, preference, scheduled, timers,
+  return { pose, scene, button, document, preference, scheduled, timers, preloaded: events.get('preloaded'),
     visible(value) { observer?.([{ isIntersecting: value, intersectionRatio: value ? 1 : 0 }]); },
     event(name) { events.get(name)?.(); },
     click() { buttonEvents.get('click')?.(); },
@@ -31,6 +31,11 @@ function setup(variant = 'runner', reduced = false, still = false) {
   };
 }
 
+test('seasonal runner preloads the same sheet as its initial still', () => {
+  const sprite = '/illustrations/rob-ink/holiday-runner.webp';
+  const f = setup('runner', false, false, sprite);
+  try { assert.equal(f.preloaded, sprite); } finally { f.close(); }
+});
 test('runner pauses and resumes without restarting its story', () => {
   const f=setup(); try {
     f.visible(true); f.frame(1800); const before=f.scene.dataset.frame;

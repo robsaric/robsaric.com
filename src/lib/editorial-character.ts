@@ -43,10 +43,11 @@ export function initializeInkCharacters(labels: { pause: string; resume: string 
   document.querySelectorAll<HTMLElement>('[data-ink-character]').forEach(scene => {
     const variant = scene.dataset.inkCharacter as Variant;
     const definition = sequences[variant];
+    const sprite = scene.dataset.sprite;
     const pose = scene.querySelector<HTMLElement>('[data-ink-pose]');
     const stage = scene.querySelector<HTMLElement>('.ink-stage');
     const button = scene.querySelector<HTMLButtonElement>('[data-ink-toggle]');
-    if (!definition || !pose || !stage || scene.hasAttribute('data-still')) return;
+    if (!definition || !sprite || !pose || !stage || scene.hasAttribute('data-still')) return;
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     const looping = variant === 'runner';
     const cycle = definition.duration + (looping ? 8000 : 0);
@@ -118,8 +119,7 @@ export function initializeInkCharacters(labels: { pause: string; resume: string 
     // No observer: retain the readable, server-rendered still rather than autoplay unseen.
     const preload = new Image();
     preload.onload = () => { ready = true; sync(); };
-    const artwork = variant === 'runner' ? 'runner-glance' : variant === 'reader' ? 'evening' : variant;
-    preload.src = `/illustrations/rob-ink/${artwork}.webp`;
+    preload.src = sprite;
     sync();
   });
 }

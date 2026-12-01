@@ -44,13 +44,6 @@ export const EDITORIAL = {
       link: 'Explore Caretrics',
       href: SITE.caretricsUrl,
     },
-    togetheren: {
-      name: 'Togetheren',
-      status: 'Early access',
-      body: 'For people who host a group in person. Pick a time and place, send one invitation and see who’s coming.',
-      link: 'Visit Togetheren',
-      href: SITE.togetherenUrl,
-    },
     crxo: {
       name: 'CRXO',
       status: 'AI security',
@@ -61,9 +54,9 @@ export const EDITORIAL = {
   },
   building: {
     title: 'What I’m building',
-    description: 'Rob Saric’s work on unpaid clinic claims at Caretrics, in-person gatherings at Togetheren and AI security reviews at CRXO.',
+    description: 'Rob Saric builds Caretrics for clinic teams tracking unpaid claims and CRXO for software teams answering buyers’ AI security questions.',
     heading: 'What I’m building.',
-    lead: 'Caretrics is for people who run clinics. Togetheren is for people who bring a group together in person. At CRXO, I’m working on the questions buyers ask before they trust a product with their data.',
+    lead: 'Caretrics is for people who run clinics. At CRXO, I’m working on the questions buyers ask before they trust a product with their data.',
     whyLink: 'Why this work',
     caretrics: {
       heading: 'What happens after you spot the problem?',
@@ -87,10 +80,6 @@ export const EDITORIAL = {
       'That’s where my view of people comes from. I want it to show in the work I build, the people I surround myself with and how we treat each other when things get difficult. I want to build businesses that do well and make life better for the people who depend on them.',
     ],
     storyLink: 'What I learned from my dad',
-    togetheren: {
-      heading: 'When’s the next walk?',
-      body: 'Say you’re getting a few people together for a Sunday walk. You pick a time and a trailhead, share an invitation and see who can make it. After the walk, you can keep a private note about what worked and set a date for the next one.',
-    },
     crxo: {
       heading: 'Does your AI provider keep what I type?',
       body: 'A buyer can ask that in one line. Answering it can take an engineer who knows the code and someone who knows the contract. CRXO checks how the product is configured and flags where the team needs more evidence before it answers.',
