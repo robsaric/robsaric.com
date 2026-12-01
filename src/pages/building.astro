@@ -9,12 +9,11 @@ import followupMobile from '../assets/images/caretrics-followup-demo-mobile.webp
 import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
 const B = E.building;
-const otherProjects = ['togetheren', 'crxo'] as const;
 ---
 <BaseLayout title={B.title} description={B.description} theme="warm">
   <section class="building-intro wrap" aria-labelledby="building-title">
     <h1 id="building-title">{B.heading}</h1>
-    <p class="lead">{B.lead}</p>
+    <p id="togetheren" class="lead">{B.lead}</p>
     <!-- Older project bookmarks land on the current project directory. -->
     <nav id="skillnav" class="intro-links" aria-label={B.title}>
       {Object.entries(E.work).map(([id, project]) => (
@@ -56,18 +55,16 @@ const otherProjects = ['togetheren', 'crxo'] as const;
       </div>
     </section>
 
-    {otherProjects.map(id => (
-      <section id={id} class="project-brief" aria-labelledby={`${id}-title`}>
-        <header class="project-identity">
-          <h2 id={`${id}-title`}><span class="visually-hidden">{E.work[id].name}</span><CompanyMark company={id} /></h2>
-          <p class="project-status">{E.work[id].status}</p>
-        </header>
-        <h3>{B[id].heading}</h3>
-        <p>{B[id].body}</p>
-        {id === 'crxo' && <p>{B.crxo.show}</p>}
-        <a class="text-link" href={E.work[id].href}>{E.work[id].link}<Arrow diagonal /></a>
-      </section>
-    ))}
+    <section id="crxo" class="project-brief" aria-labelledby="crxo-title">
+      <header class="project-identity">
+        <h2 id="crxo-title"><span class="visually-hidden">{E.work.crxo.name}</span><CompanyMark company="crxo" /></h2>
+        <p class="project-status">{E.work.crxo.status}</p>
+      </header>
+      <h3>{B.crxo.heading}</h3>
+      <p>{B.crxo.body}</p>
+      <p>{B.crxo.show}</p>
+      <a class="text-link" href={E.work.crxo.href}>{E.work.crxo.link}<Arrow diagonal /></a>
+    </section>
   </div>
 
   <section id="why" class="why wrap" aria-labelledby="why-title">

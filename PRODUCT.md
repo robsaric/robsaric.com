@@ -1,5 +1,7 @@
 # Rob Saric's personal website
 
+November 30: Rob narrowed the featured projects to Caretrics and CRXO. Caretrics leads on the homepage and Building. CRXO uses the shield and wordmark from its public site header.
+
 November 30: Rob asked to feature CRXO in SkillNav’s place on the personal site. Caretrics remains the lead project. Togetheren and CRXO sit beside it in the project list. The CRXO example covers a buyer asking whether an AI provider keeps what people type.
 
 November 23: Rob approved the homepage identity “Co-founder & CEO of Caretrics · Ottawa” above “I build software that helps good people run better businesses.” The introduction describes unpaid claims and who followed up, then points to Rob’s writing about decisions he would make differently. The button leads to Building.
