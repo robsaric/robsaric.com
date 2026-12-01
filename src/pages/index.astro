@@ -19,7 +19,7 @@ const featured = recent.find(item => item.href === E.writing.featuredHref);
 // The supporting essays broaden the view beyond the featured essay.
 const selections = [
   recent.find(item => item.href === E.writing.supportingHref) ?? earlier[2],
-  recent.find(item => item.href.includes('building-with-ai-and-life-beyond-the-feed')) ?? earlier[0],
+  recent.find(item => item.href === E.writing.analogHref) ?? earlier[0],
 ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, url: SITE.url, jobTitle: SITE.author.jobTitle, sameAs: [SITE.links.linkedin, SITE.links.github] };
 ---

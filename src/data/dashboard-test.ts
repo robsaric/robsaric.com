@@ -161,6 +161,6 @@ export const DASHBOARD_TEST = {
   "closingHeading": "The question behind the test.",
   "closing": "What you learn from doing the work should help you improve how the work gets done.",
   "articleLink": "Read: What should a dashboard do?",
-  "articleHref": "/field-notes/2026-10-19-are-dashboards-dead/"
+  "articleHref": "/writing/what-should-a-dashboard-do/"
 } as const;
 export const DASHBOARD_PROMPT = prompt;

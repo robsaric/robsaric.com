@@ -13,6 +13,7 @@
  */
 import { readFile } from 'node:fs/promises';
 import { buildSiteRedirects } from '../src/data/redirects.mjs';
+import { migratedEssays } from '../src/data/essay-urls.mjs';
 import assert from 'node:assert/strict';
 
 const expectations = Object.entries(buildSiteRedirects()).flatMap(([from, { destination: to }]) => [
@@ -57,6 +58,23 @@ if (!base) {
   assert.equal(resolve('/writing/').hops,0,'The new index must not redirect');
   assert.equal(resolve('/field-notes/').final,'/writing/');
   assert(resolve('/field-notes/').hops<=2,'Avoid redirect chains');
+  const feed = await readFile(new URL('../dist/client/rss.xml', import.meta.url), 'utf8');
+  const feedItems = feed.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+  for (const [id, slug] of migratedEssays) {
+    const oldPath = `/field-notes/${id}`;
+    const path = `/writing/${slug}/`;
+    const url = 'https://robsaric.com' + path;
+    for (const source of [oldPath, oldPath + '/']) {
+      const first = routes.find(route => new RegExp(route.src).test(source));
+      assert.equal(first?.status, 301, source);
+      assert.deepEqual(resolve(source), { final: path, hops: 1 }, source);
+    }
+    assert(writing.includes(`href="${path}"`), path + ' missing from Writing');
+    assert(sitemap.includes(`<loc>${url}</loc>`), path + ' missing from sitemap');
+    const item = feedItems.find(item => item.includes(`<link>${url}</link>`));
+    assert(item?.includes(`<guid isPermaLink="true">https://robsaric.com${oldPath}/</guid>`), path + ' changed its RSS identifier');
+  }
+  assert(!sitemap.includes('/field-notes/'), 'Retired essay URLs must stay out of the sitemap');
   const guidePath='/toolbox/interview-draft-edit/';
   const retiredGuide='/toolbox/interview-your-draft/';
   const guide=await readFile(new URL('../dist/client'+guidePath+'index.html',import.meta.url),'utf8');
@@ -71,9 +89,12 @@ if (!base) {
   for (const url of publicUrls) {
     const path=new URL(url).pathname;
     const html=await readFile(new URL('../dist/client'+path+'index.html',import.meta.url),'utf8');
-    assert(!/href=["'](?:https:\/\/robsaric\.com)?\/field-notes\/?(?:[?#][^"']*)?["']/.test(html),path+' links to the retired index');
+    assert(!/href=["'](?:https:\/\/robsaric\.com)?\/field-notes(?:\/|[?#]|["'])/.test(html),path+' links to a retired Writing URL');
     assert(!/href=["'](?:https:\/\/robsaric\.com)?\/toolbox\/interview-your-draft\/?(?:[?#][^"']*)?["']/.test(html),path+' links to the retired guide');
-    if (path.startsWith('/field-notes/')) assert(html.includes('rel="canonical" href="'+url+'"'),'Existing article canonical changed');
+    if (path.startsWith('/writing/') && path !== '/writing/') {
+      assert(html.includes(`rel="canonical" href="${url}"`), path + ' must self-canonicalize');
+      assert(html.includes(`"mainEntityOfPage":"${url}"`), path + ' has stale article metadata');
+    }
   }
   console.log(`check-redirects (local): ${expectations.length} URLs, ${failures} miss(es)`);
 } else {

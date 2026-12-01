@@ -3,6 +3,7 @@ import {
   type CollectionEntry,
 } from 'astro:content';
 import { STAGES } from '../data/stages';
+import { essaySlug } from '../data/essay-urls.mjs';
 
 export type NoteEntry = CollectionEntry<'notes'>;
 
@@ -33,7 +34,7 @@ export async function getPublishedNotes(): Promise<NoteEntry[]> {
 }
 
 export function noteHref(entry: NoteEntry): string {
-  return `/field-notes/${entry.id}/`;
+  return `/writing/${essaySlug(entry.id)}/`;
 }
 
 export function noteMeta(entry: NoteEntry): string {

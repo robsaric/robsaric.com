@@ -27,13 +27,22 @@ function vercelSlashTolerantRedirects() {
           return; // not a Vercel build
         }
         let patched = 0;
-        for (const r of cfg.routes ?? []) {
+        /** @type {Array<{src?: string, status?: number, headers?: {Location?: string}}>} */
+        const routes = cfg.routes ?? [];
+        for (const r of routes) {
           if (r.status === 301 && typeof r.src === 'string' && /\$$/.test(r.src) && !/\/\??\$$/.test(r.src)) {
             r.src = r.src.replace(/\$$/, '/?$');
             patched++;
           }
         }
-        if (patched) {
+        // Send dated essay links directly to the canonical page even when a reader omits the slash.
+        const essayMoves = routes.filter((r) =>
+          r.status === 301 && r.src?.startsWith('^/field-notes/') && r.headers?.Location?.startsWith('/writing/'),
+        );
+        if (essayMoves.length) {
+          cfg.routes = [...essayMoves, ...routes.filter((r) => !essayMoves.includes(r))];
+        }
+        if (patched || essayMoves.length) {
           await writeFile(file, JSON.stringify(cfg, null, 2));
           logger.info(`made ${patched} legacy 301 route(s) trailing-slash tolerant`);
         }

@@ -49,6 +49,6 @@ A screenshot cannot verify calculations or prove how a team works. The skill rec
 
 ## Source and feedback
 
-[Read the instructions](SKILL.md) · [Use the checklist](resources/checklist.md) · [Why I built it](https://robsaric.com/field-notes/2026-10-19-are-dashboards-dead/)
+[Read the instructions](SKILL.md) · [Use the checklist](resources/checklist.md) · [Why I built it](https://robsaric.com/writing/what-should-a-dashboard-do/)
 
 Created by [Rob Saric](https://robsaric.com/). MIT licensed. Share a redacted example and what happened in [a GitHub issue](https://github.com/robsaric/robsaric.com/issues). These files are the maintained source; site downloads are generated from them.

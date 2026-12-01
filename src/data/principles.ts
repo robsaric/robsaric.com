@@ -28,14 +28,14 @@ export const PRINCIPLES: Principle[] = [
     line: 'The people doing the work get a say.',
     body: 'A workaround is worth paying attention to. The spreadsheet beside the expensive software may tell you more about what a team needs than the software’s feature list.',
     choice: 'I want to understand why it exists before I try to replace it. Sometimes the useful change is a clearer handoff or fewer steps. Sometimes there is no reason to build anything.',
-    href: '/field-notes/2026-10-19-are-dashboards-dead/',
+    href: '/writing/what-should-a-dashboard-do/',
     link: 'What happens after the dashboard',
   },
   {
     line: 'Using AI shouldn’t mean giving up control.',
     body: 'I use AI to build. I also want people to know what it used, check an answer, correct it and decide whether it gets to act.',
     choice: 'I would rather ask for a decision at the right moment than quietly make one on someone’s behalf. Speed is useful when people can trust the work that follows.',
-    href: '/field-notes/2026-10-18-small-teams-deserve-their-time-back/',
+    href: '/writing/help-me-know-what-to-ask-next/',
     link: 'Helping people ask better questions',
   },
   {
@@ -49,7 +49,7 @@ export const PRINCIPLES: Principle[] = [
     line: 'A good business should leave room for a life.',
     body: 'I want to build things that matter. I also want ordinary time with the people I love, things I do badly for fun, and afternoons that don’t become content.',
     choice: 'If a tool gives us an hour back, filling it with another hour of work is only one option. I want to make products that are useful enough to close when the job is done.',
-    href: '/field-notes/2026-10-18-building-with-ai-and-life-beyond-the-feed/',
+    href: '/writing/i-want-my-analog-life-back/',
     link: 'Why I want my analog life back',
   },
 ];

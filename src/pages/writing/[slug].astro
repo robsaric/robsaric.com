@@ -4,8 +4,9 @@ import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { STAGES } from '../../data/stages';
 import { SITE } from '../../data/site';
 import { UI } from '../../data/ui';
+import { essaySlug } from '../../data/essay-urls.mjs';
 import { clampDescription } from '../../lib/seo';
-import { SOCIAL_IMAGE_VERSION } from '../../lib/social.mjs';
+import { socialImagePath, SOCIAL_IMAGE_VERSION } from '../../lib/social.mjs';
 import {
   formatNoteDate,
   getPublishedNotes,
@@ -20,10 +21,13 @@ interface Props {
 export async function getStaticPaths() {
   const notes = await getPublishedNotes();
 
-  return notes.map((entry) => ({
-    params: { slug: entry.id },
-    props: { entry },
-  }));
+  const seen = new Set<string>();
+  return notes.map((entry) => {
+    const slug = essaySlug(entry.id);
+    if (!slug || slug === 'index' || seen.has(slug)) throw new Error(`Conflicting essay URL for ${entry.id}: /writing/${slug}/`);
+    seen.add(slug);
+    return { params: { slug }, props: { entry } };
+  });
 }
 
 const { entry } = Astro.props;
@@ -38,6 +42,7 @@ const description = clampDescription(
   entry.data.description ?? entry.data.summary,
 );
 const pageUrl = new URL(noteHref(entry), Astro.site ?? SITE.url).href;
+const ogImage = socialImagePath(noteHref(entry));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -48,7 +53,7 @@ const jsonLd = {
   dateModified: (entry.data.updated ?? entry.data.date).toISOString(),
   url: pageUrl,
   mainEntityOfPage: pageUrl,
-  image: new URL(`/og/notes/${entry.id}.png?v=${SOCIAL_IMAGE_VERSION}`, Astro.site ?? SITE.url).href,
+  image: new URL(`${ogImage}?v=${SOCIAL_IMAGE_VERSION}`, Astro.site ?? SITE.url).href,
   author: {
     '@type': 'Person',
     name: SITE.author.name,
@@ -60,7 +65,7 @@ const jsonLd = {
 <ArticleLayout
   title={entry.data.title}
   description={description}
-  ogImage={`/og/notes/${entry.id}.png`}
+  ogImage={ogImage}
   ogImageAlt={UI.meta.noteOgImageAlt(entry.data.type, entry.data.title)}
   eyebrow={eyebrow}
   date={entry.data.date}

@@ -50,9 +50,9 @@ const cards=urls.filter(url=>!selectedRoutes.length||selectedRoutes.includes(new
  const title=decode(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]??'');
  if(!title)throw new Error('No heading for '+path);
  const isArchive=path.startsWith('/archive/')&&path!='/archive/';
- const section=isArchive?OG_EDITORIAL.archiveSection:path.startsWith('/field-notes/')?OG_EDITORIAL.essaySection:'';
+ const section=isArchive?OG_EDITORIAL.archiveSection:path.startsWith('/writing/') && path !== '/writing/'?OG_EDITORIAL.essaySection:'';
  const year=isArchive?html.match(/datetime="(\d{4})-/)?.[1]:undefined;
- const kind=path.includes(OG_EDITORIAL.dashboardSlug)?'dashboard':path.includes(OG_EDITORIAL.analogSlug)?'analog':path==='/about/'?'about':'type';
+ const kind=path === OG_EDITORIAL.dashboardPath?'dashboard':path === OG_EDITORIAL.analogPath?'analog':path==='/about/'?'about':'type';
  return {path,out:join(ROOT,'public',socialImagePath(path)),html:path==='/'?renderSiteCard({...OG_SITE_CARD,fontCss}):toolboxCard(path,html)??renderCard({title,section: path==='/writing/'?OG_EDITORIAL.writingSection:section,...OG_CARD,fontCss,kind,year})};
 });
 if (!selectedRoutes.length) cards.push({
