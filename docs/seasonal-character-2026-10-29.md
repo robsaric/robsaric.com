@@ -10,6 +10,7 @@ Rob requested a Halloween wand scene with flying image tiles and OpenAI, Claude 
 
 - `halloween`: the wizard in both day and night appearance.
 - `everyday`: the original daytime runner and nighttime reader, unchanged.
+- `holiday`: the daytime runner wears the Santa hat from the December portrait. The nighttime reader still opens his book. Restore `everyday` after the holidays. Rebuild the 16-pose seasonal strip with `node scripts/prepare-holiday-runner.mjs`.
 
 This is an explicit editorial switch, not an automatic holiday calendar. Future scenes should get their own component and assets, then another named option here. Do not overwrite the earlier strips. Publication still requires review.
 

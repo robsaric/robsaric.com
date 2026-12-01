@@ -33,7 +33,7 @@ const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name
     </div>
     <div class="hero-character">
       {HERO_SCENE === 'halloween' ? <HalloweenCharacter /> : <>
-        <div class="day-character"><EditorialCharacter variant="runner" /></div>
+        <div class="day-character"><EditorialCharacter variant="runner" holiday={HERO_SCENE === 'holiday'} /></div>
         <div class="night-character"><EditorialCharacter variant="reader" /></div>
       </>}
     </div>
