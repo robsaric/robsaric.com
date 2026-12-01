@@ -63,6 +63,8 @@ export const EDITORIAL = {
       problem: 'An unpaid claim on a report is a starting point. Someone still needs to find out what happened, record the conversation and decide when to follow up.',
       approach: 'Caretrics helps clinic teams find that work and keep the records and next steps together. Staff make the calls, record what happened and decide what comes next.',
       show: 'Kate Giesbrecht and I host ClinicOperations. We ask the people running health and wellness clinics to walk us through one process their team relies on.',
+      guestLink: 'Bring a clinic process to the podcast',
+      guestHref: 'https://www.clinicoperations.com/be-a-guest',
       thinkingHeading: 'Easier to build doesn’t mean worth building.',
       thinking: [
         'I believe AI will make building software less of an advantage on its own. Understanding the work, earning people’s trust and taking responsibility for the result will matter more. I learned the hard part at Athlete Builder: loving a product doesn’t make its economics work. AI can help you build that mistake faster.',
@@ -83,6 +85,8 @@ export const EDITORIAL = {
     crxo: {
       heading: 'Does your AI provider keep what I type?',
       body: 'A buyer can ask that in one line. Answering it can take an engineer who knows the code and someone who knows the contract. CRXO checks how the product is configured and flags where the team needs more evidence before it answers.',
+      reportLink: 'See the Caretrics security report',
+      reportHref: 'https://crxo.com/trust/caretrics',
       show: 'Raj and I are putting together a podcast for founders building products with AI. We’ll use questions like this one to talk through the decisions behind CRXO.',
     },
     closingHeading: 'Building something of your own?',

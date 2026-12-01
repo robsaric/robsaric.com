@@ -3,30 +3,22 @@ title: "I want my analog life back."
 summary: "I want a conversation without a notification competing with the person in front of me. That is the analog life I want more of."
 type: "Field note"
 date: 2026-10-18
-updated: 2026-10-22
+updated: 2026-12-01
 tags: ["AI and trust", "Founder notes"]
 stage: -1
 draft: false
 ---
 
-I build with AI because I want it to take work off people’s plates. I want the time back, including my own.
+I want a conversation without a notification competing with the person in front of me. When I build with AI, that’s the kind of time I hope to get back. I’d like the people using what I build to have the same choice.
 
-I want a conversation without a notification competing with the person in front of me. With screens, you have this perception of presence, but you’re really connected at arm’s length. Your attention is scattered.
+I used to take notes on an iPad. What I like about a piece of paper is that I can jot something down and go on listening. Maybe that’s why a QR code in a book bothers me. You’re reading with your kids, and there at the bottom of the page is an invitation to pick up your phone.
 
-One of the analog things I appreciate is note-taking, writing on a piece of paper. There was a time where I used to do this on iPads, and now it’s like, what am I doing?
-
-One of my frustrations is looking at books now where they have a QR code at the bottom. You’re in a beautiful analog format, reading with your kids.
-
-I want technology that helps me do what I came for and treats leaving as an acceptable outcome. The trouble is that a faster tool doesn’t necessarily give anyone more time to live.
-
-In [*The Reverse Centaur’s Guide to Life After AI*](https://us.macmillan.com/books/9780374621568/thereversecentaursguidetolifeafterai/), Cory Doctorow describes what happens when that relationship goes wrong:
+At home, I can leave the phone where it is and turn the page. At work, the person choosing the tool and the person who has to use it can be two different people. Cory Doctorow describes what that can look like in [*The Reverse Centaur’s Guide to Life After AI*](https://us.macmillan.com/books/9780374621568/thereversecentaursguidetolifeafterai/).
 
 > A reverse centaur is a human who is conscripted into acting as an assistant to a machine.
 
-Doctorow distinguishes choosing a tool to help with your work from being made to keep up with an automated system. The question is who gets to set the pace and decide how the tool is used.
+Say a team can finish a job faster with AI. If their manager fills the gap with another assignment, the work moves faster and everybody still goes home at the same time. A team that finishes sooner should have some say in what happens next.
 
-Even when a tool does save time, someone can fill the gap with more assignments. A team that finishes sooner should have some say in what happens next.
-
-Before adding the next AI tool, ask what work it will remove and who gets to decide what happens to the time it saves. Include the checking and cleanup. Then choose something away from the screen that you want that time for.
+Before adding the next AI tool, ask the people who’ll use it what they could stop doing. Count the checking and cleanup before you call it time saved. Then ask what they’d like that time for. I’d take some of mine with the book still open.
 
 Analog nights, digital days.
