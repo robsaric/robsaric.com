@@ -15,6 +15,6 @@ export function socialImagePath(pathname) {
 
 /**
  * New URLs let crawlers see a replaced card family instead of a cached one.
- * The homepage headline changed on November 23.
+ * The homepage headline changed on December 11.
  */
-export const SOCIAL_IMAGE_VERSION = 'editorial-20261123';
+export const SOCIAL_IMAGE_VERSION = 'editorial-20261211';

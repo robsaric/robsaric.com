@@ -1,8 +1,8 @@
 # Rob Saric
 
-> Rob Saric is the co-founder and CEO of Caretrics in Ottawa. He writes about the decisions behind his projects, including the ones he would make differently.
+> Rob Saric is the co-founder and CEO of Caretrics in Ottawa. He writes about building businesses for small teams and making time for family and community.
 
-Rob co-founded Caretrics, which helps clinic teams track missed follow-ups and unpaid claims. CRXO helps software teams answer buyers’ questions about how their products handle AI data.
+Caretrics helps clinic teams track unpaid claims and follow up. On ClinicOperations, Rob and Kate Giesbrecht ask owners how their practices have changed since they opened. At CRXO, Rob and Raj Thukral build tools that help small teams check the AI connections and permissions in their code.
 
 ## Pages
 
