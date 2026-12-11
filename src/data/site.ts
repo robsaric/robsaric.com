@@ -9,7 +9,7 @@ export const SITE = {
   name: 'Rob Saric',
   title: `Rob Saric · ${OG_SITE_CARD.heading}`,
   description:
-    'Rob Saric is the co-founder and CEO of Caretrics in Ottawa. He writes about the decisions behind Caretrics and CRXO.',
+    'Rob Saric builds Caretrics for clinic teams and CRXO for people building with AI. He writes about running small businesses and making time for life outside work.',
   url: 'https://robsaric.com',
   locale: 'en',
   author: {

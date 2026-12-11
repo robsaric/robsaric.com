@@ -46,10 +46,10 @@ const B = E.building;
         </figure>
       </div>
       <div class="thinking">
-        <h3>{B.caretrics.thinkingHeading}</h3>
+        <h3>{B.caretrics.showHeading}</h3>
         <div>
-          {B.caretrics.thinking.map(paragraph => <p>{paragraph}</p>)}
           <p>{B.caretrics.show}</p>
+          <p>{B.caretrics.takeaway}</p>
           <a class="text-link" href={B.caretrics.guestHref}>{B.caretrics.guestLink}<Arrow diagonal /></a>
         </div>
       </div>
@@ -61,7 +61,8 @@ const B = E.building;
         <p class="project-status">{E.work.crxo.status}</p>
       </header>
       <h3>{B.crxo.heading}</h3>
-      <p>{B.crxo.body}<br /><a class="text-link" href={B.crxo.reportHref}>{B.crxo.reportLink}<Arrow diagonal /></a></p>
+      <p>{B.crxo.body}</p>
+      <p>{B.crxo.example}<br /><a class="text-link" href={B.crxo.reportHref}>{B.crxo.reportLink}<Arrow diagonal /></a></p>
       <p>{B.crxo.show}</p>
       <a class="text-link" href={E.work.crxo.href}>{E.work.crxo.link}<Arrow diagonal /></a>
     </section>
