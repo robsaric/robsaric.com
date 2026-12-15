@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/x", "destination": "https://robsaric-x.vercel.app/x" },
+    { "source": "/x/:path(.*)", "destination": "https://robsaric-x.vercel.app/x/:path*" }
+  ]
+}
