@@ -3,13 +3,13 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import Ottawa from '../components/Ottawa.astro';
+import DeskStory from '../components/DeskStory.astro';
 import AppearanceControl from '../components/AppearanceControl.astro';
 import EditorialCharacter from '../components/EditorialCharacter.astro';
 import HalloweenCharacter from '../components/HalloweenCharacter.astro';
 import { DESK_SNOW, HERO_SCENE } from '../data/hero-scenes';
 import Connect from '../components/Connect.astro';
 import hiking from '../assets/images/rob-hiking.jpg';
-import desk from '../assets/illustrations/rob-at-work.png';
 import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
 import { UI } from '../data/ui';
@@ -39,15 +39,9 @@ const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name
         <div class="view">
           <Ottawa winter={HERO_SCENE === 'winter' || (atDesk && DESK_SNOW)} />
         </div>
-        {HERO_SCENE === 'halloween' ? <HalloweenCharacter /> : <>
+        {atDesk ? <DeskStory /> : HERO_SCENE === 'halloween' ? <HalloweenCharacter /> : <>
           <div class="day-character">
-            {atDesk ? <div class="desk">
-              <Image src={desk} alt={E.hero.working} width={320} height={320} widths={[240, 360, 640, 900]} sizes="(max-width: 767px) 47vw, 23vw" loading="eager" />
-              <svg class="steam" viewBox="0 0 48 66" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
-                <path d="M12 60c19-20-14-23 3-42" />
-                <path d="M31 49c17-17-12-25 2-42" />
-              </svg>
-            </div> : <EditorialCharacter variant={HERO_SCENE === 'winter' ? 'skier' : 'runner'} holiday={HERO_SCENE === 'holiday'} />}
+            <EditorialCharacter variant={HERO_SCENE === 'winter' ? 'skier' : 'runner'} holiday={HERO_SCENE === 'holiday'} />
           </div>
           <div class="night-character">
             <span class="visually-hidden">{E.hero.reading}</span>
@@ -97,19 +91,6 @@ const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name
     </div>
   </section>
 </BaseLayout>
-<script>
-  const weather = document.querySelector<HTMLButtonElement>('[data-weather]');
-  if (weather) {
-    weather.hidden = false;
-    weather.addEventListener('click', () => {
-      const paused = weather.dataset.paused !== 'true';
-      weather.dataset.paused = String(paused);
-      const label = (paused ? weather.dataset.play : weather.dataset.stop)!;
-      weather.title = label;
-      weather.setAttribute('aria-label', label);
-    });
-  }
-</script>
 <style>
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 5%; align-items: center; padding-block: clamp(36px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
   h1 { margin: 0; font-size: clamp(3.25rem, 6.45vw, 5.9rem); line-height: 1; letter-spacing: -.038em; }
@@ -134,23 +115,12 @@ const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name
   .desk-scene .view :global(.ottawa) { height: auto; opacity: .82; }
   .desk-scene .view :global(.sun > path) { display: none; }
   .desk-scene .riverbank::before { content: ''; position: absolute; inset: 81% 0 auto; border-top: 1px solid var(--rule); }
-  .desk { position: absolute; width: 47%; bottom: -2%; left: 5%; }
-  .desk img { display: block; width: 100%; height: auto; }
-  .steam { position: absolute; width: 6%; bottom: 57%; left: 80.4%; }
-  .desk-scene .riverbank :global(.ink-character--reader .ink-pose) { width: 45%; left: 6%; }
   figcaption { border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; padding-right: 46px; min-height: 46px; color: var(--ink-muted); }
   .desk-scene figcaption { padding: 0; margin-top: 6px; border: none; }
   .place { font: italic 18px/1.25 var(--font-editorial); margin-right: auto; }
   .scene-switch { display: none; }
   @media (prefers-reduced-motion: no-preference) {
-    .desk-scene:has([data-weather]:not([hidden])[data-paused="false"]) { --weather-state: running; }
-    .steam path { animation: rise 3s ease-in-out infinite var(--weather-state, paused); }
-    .steam path + path { animation-delay: -1.6s; }
-    @keyframes rise {
-      0% { opacity: 0; transform: translateY(8px); }
-      35%, 65% { opacity: .9; }
-      100% { opacity: 0; transform: translateY(-12px); }
-    }
+    .desk-scene[data-visible]:has([data-weather][data-paused="false"]) { --weather-state: running; }
   }
   @media (prefers-reduced-motion: reduce) {
     [data-weather] { display: none; }
