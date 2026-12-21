@@ -18,9 +18,10 @@ const current = (href: string) => Astro.url.pathname.startsWith(href);
     <Wordmark />
     <nav class="desktop-nav" aria-label={UI.nav.primaryLabel}>
       {links.map(link => <a href={link.href} aria-current={current(link.href) ? 'page' : undefined}>{link.label}</a>)}
-      <a class="nav-follow" href={SITE.links.linkedin} target="_blank" rel="noopener">{EDITORIAL.connect.follow}<Arrow diagonal /></a>
+      <a class="nav-contact" href="/contact/" aria-current={current('/contact/') ? 'page' : undefined}>{UI.nav.workWithMe}<Arrow /></a>
       <AppearanceControl id="desktop-appearance" />
     </nav>
+    <a class="mobile-contact" href="/contact/" aria-current={current('/contact/') ? 'page' : undefined}>{UI.nav.workWithMe}</a>
     <details class="mobile-menu" data-nav-menu>
       <summary aria-controls="mobile-menu" data-open-label={UI.nav.openMenu} data-close-label={UI.nav.closeMenu} aria-label={UI.nav.openMenu}>
         <span class="menu-label--open" aria-hidden="true">{UI.nav.menu}</span><span class="menu-label--close" aria-hidden="true">{UI.nav.close}</span>
@@ -28,7 +29,10 @@ const current = (href: string) => Astro.url.pathname.startsWith(href);
       </summary>
       <nav id="mobile-menu" aria-label={UI.nav.primaryLabel}>
         <div class="mobile-menu__primary">{links.map(link => <a href={link.href} aria-current={current(link.href) ? 'page' : undefined}>{link.label}</a>)}</div>
-        <div class="mobile-menu__secondary"><a href={SITE.links.linkedin} target="_blank" rel="noopener">{EDITORIAL.connect.follow}<Arrow diagonal /></a><a href="/contact/">{UI.nav.writeToMe}</a></div>
+        <div class="mobile-menu__secondary">
+          <a class="menu-contact" href="/contact/" aria-current={current('/contact/') ? 'page' : undefined}>{UI.nav.workWithMe}</a>
+          <a href={SITE.links.linkedin} target="_blank" rel="noopener">{EDITORIAL.connect.follow}<Arrow diagonal /></a>
+        </div>
         <div class="mobile-menu__appearance"><AppearanceControl id="mobile-appearance" /><p>{UI.appearance.help}</p></div>
       </nav>
     </details>
@@ -55,10 +59,10 @@ const current = (href: string) => Astro.url.pathname.startsWith(href);
 .desktop-nav { display: flex; align-items: center; gap: 24px; }
 nav a { min-height: 44px; display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
 nav a:hover, nav a[aria-current] { color: var(--blue); text-decoration: underline; text-underline-offset: 7px; }
-nav .nav-follow { padding-left: 30px; border-left: 1px solid var(--rule); color: var(--blue); }
-.mobile-menu { display: none; }
+nav .nav-contact { padding-left: 30px; border-left: 1px solid var(--rule); color: var(--blue); font-weight: 600; }
+.mobile-menu, .mobile-contact { display: none; }
 @media (max-width: 1099.98px) {
-  .site-nav__inner { height: var(--nav-h-mobile); }
+  .site-nav__inner { height: var(--nav-h-mobile); gap: 12px; }
   .desktop-nav { display: none; }
   .mobile-menu { display: block; }
   summary { min-width: 88px; min-height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 8px 0 8px 8px; cursor: pointer; list-style: none; font-size: 15px; }
@@ -79,6 +83,14 @@ nav .nav-follow { padding-left: 30px; border-left: 1px solid var(--rule); color:
   .mobile-menu__appearance { margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--rule); }
   .mobile-menu__appearance p { font-size: 13px; line-height: 1.5; color: var(--ink-muted); max-width: 42ch; margin: 10px 0 0; }
   .mobile-menu[open] nav { animation: rs-panel-enter 200ms var(--ease-out); }
+}
+@media (min-width: 370px) and (max-width: 1099.98px) {
+  .mobile-contact { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--blue); text-underline-offset: 4px; }
+  .mobile-menu .menu-contact { display: none; }
+}
+@media (min-width: 370px) and (max-width: 435px) {
+  .site-nav__inner :global(.site-wordmark) { font-size: 27px; }
+  summary { min-width: 0; gap: 6px; padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .menu-stroke { transition: none; }

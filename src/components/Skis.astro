@@ -1,0 +1,40 @@
+---
+/** Register each binding and pole grip in the 280px holiday sprite cell. */
+const poses = [
+  { frame: 3, rear: 51, front: 186, backHand: [59,155], hand: [199,112], push: 86 },
+  { frame: 12, rear: 132, front: 188, backHand: [137,166], hand: [187,167], push: 57 },
+  ...[11,14,15].map(frame => ({
+    frame, rear: 112, front: 164, backHand: [105,170], hand: [178,167], push: 22,
+  })),
+];
+---
+<svg viewBox="0 0 280 280" fill="none" stroke="#272827" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="ski-runner">
+      <path d="M-124 0Q-45 1 8 0H114Q137 0 147-12Q143 5 116 6H-117Z" fill="#a94131" stroke-width="2.4" />
+      <path d="M-94 3h47m4 0h8m111 0h45" stroke="#fff6dc" stroke-width="1.4" />
+      <path d="M-10 0v-5h6v3h17l4-5 4 7" stroke-width="2" fill="#292927" />
+    </g>
+  </defs>
+  {poses.map(({frame, rear, front, backHand, hand, push}) => (
+    <g class={`pose pose-${frame}`}>
+      <use href="#ski-runner" transform={`translate(${front} ${frame === 3 ? 259 : frame === 12 ? 262 : 256})`} />
+      <use href="#ski-runner" transform={`translate(${rear} ${frame === 3 || frame === 12 ? 265 : 260})`} />
+      {[backHand, hand].map(([x,y],i) => {
+        const dx = i ? -push * .36 : push;
+        const dy = (i ? 259 : 268) - y;
+        return <g transform={`translate(${x} ${y}) rotate(${Math.atan2(dx,dy)*180/Math.PI})`}>
+          <path d={`M0 5V${Math.hypot(dx,dy)}m-6-7h12`} stroke-width="2.7" />
+          <path d="M0-10v5m0 11v7" stroke-width="5" />
+        </g>;
+      })}
+    </g>
+  ))}
+</svg>
+<style>
+  svg { display: block; width: 100%; overflow: visible; }
+  .pose { display: none; }
+  :global([data-frame="3"]) .pose-3, :global([data-frame="12"]) .pose-12,
+  :global([data-frame="11"]) .pose-11, :global([data-frame="14"]) .pose-14,
+  :global([data-frame="15"]) .pose-15 { display: block; }
+</style>

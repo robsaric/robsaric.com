@@ -29,6 +29,7 @@ export const SITE = {
    */
   caretricsProductUrl: 'https://caretrics.com/product',
   crxoUrl: 'https://crxo.com/',
+  togetherenUrl: 'https://www.togetheren.com/#retainer',
   unpluggedCanadaUrl: 'https://www.unpluggedcanada.com/',
   email: 'rob@caretrics.com',
   links: {

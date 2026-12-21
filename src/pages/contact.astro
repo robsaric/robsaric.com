@@ -1,20 +1,59 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
 import { UI } from '../data/ui';
 import Arrow from '../components/Arrow.astro';
+import portrait from '../assets/images/rob-saric-512.webp';
+const C = E.contact;
 ---
-<BaseLayout title={UI.nav.writeToMe} description={E.contact.body}>
-  <section class="wrap contact">
-    <h1>{E.contact.heading}</h1><p>{E.contact.body}</p>
-    <div><a class="action" href={`mailto:${SITE.email}`}>{SITE.email}<Arrow /></a><a class="text-link" href={SITE.links.linkedin} target="_blank" rel="noopener">{UI.footer.linkedin}<Arrow diagonal /></a></div>
-  </section>
+<BaseLayout title={UI.nav.workWithMe} description={C.description}>
+  <div class="wrap contact">
+    <section class="letter" aria-labelledby="contact-title">
+      <div>
+        <h1 id="contact-title">{C.heading}</h1>
+        <p class="opening">{C.opening}</p>
+        <p>{C.approach}</p>
+        <p>{C.body}</p>
+        <p>{C.invitation}</p>
+        <a class="action" href={SITE.togetherenUrl}>{C.action}<Arrow diagonal /></a>
+      </div>
+      <Image src={portrait} alt={C.portraitAlt} width={512} height={512} loading="eager" format="webp" quality="max" />
+    </section>
+    <section id="write" class="mail" aria-labelledby="mail-title">
+      <h2 id="mail-title">{C.personal}</h2>
+      <div>
+        <p>{C.note}</p>
+        <div class="links">
+          <a class="text-link" href={`mailto:${SITE.email}`}>{SITE.email}<Arrow /></a>
+          <a class="text-link" href={SITE.links.linkedin}>{UI.footer.linkedin}<Arrow diagonal /></a>
+        </div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
 <style>
-.contact { padding-block: 96px 120px; }
-h1 { max-width: 14ch; font-size: clamp(3rem,6vw,5.5rem); margin: 0 0 32px; font-weight: 400; }
-p { font-size: 21px; line-height: 1.65; max-width: 48ch; margin: 0 0 32px; }
-.contact > div { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
-@media (max-width: 767.98px) { .contact { padding-block: 48px 64px; } p { font-size: 18px; } .action { padding-inline: 16px; } }
+  .contact { max-width: 1250px; }
+  .letter, .mail { display: grid; gap: 8%; align-items: center; padding-block: clamp(44px, 6vw, 94px); }
+  .letter { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  h1 { font-size: clamp(3.5rem, 6vw, 5.5rem); letter-spacing: -.035em; margin: 0 0 .32em; }
+  p { max-width: 55ch; margin: 0 0 18px; font-size: 18px; line-height: 1.65; }
+  .opening { font: italic clamp(1.6rem, 2.25vw, 2.1rem)/1.26 var(--font-editorial); margin-bottom: 23px; }
+  .action { margin-top: 6px; border-radius: 4px; }
+  img { width: 100%; height: auto; }
+  .mail { grid-template-columns: 1fr 1.5fr; align-items: start; border-top: 1px solid var(--ink); padding-top: 38px; }
+  h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 30px; }
+  .mail p { margin-bottom: 6px; }
+  @media (max-width: 767.98px) {
+    .letter, .mail { grid-template-columns: minmax(0,1fr); gap: 20px; padding-block: 32px; }
+    .letter { position: relative; }
+    h1 { font-size: clamp(2.2rem, 10vw, 3.8rem); padding-right: 21%; min-height: 68px; display: flex; align-items: center; margin-bottom: 18px; }
+    img { position: absolute; top: 32px; right: 0; width: min(18%, 60px); }
+    .action { padding-inline: 15px; }
+    p { font-size: 17px; }
+    .opening { font-size: 1.45rem; }
+    .mail { gap: 12px; }
+  }
 </style>
