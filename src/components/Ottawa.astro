@@ -1,0 +1,74 @@
+---
+/** The same riverbank in two lights. The existing ink character runs along the path. */
+const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.72],[570,272,.58],[14,261,.68],[37,262,.46],[55,268,.35]];
+---
+<svg class="ottawa" viewBox="0 0 640 340" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <defs>
+    <pattern id="ottawa-hatch" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+      <path d="M1 0v7" stroke-width="1.3" />
+    </pattern>
+    <g id="ottawa-fir">
+      <path d="M1 0 0-117" stroke-width="2.2" />
+      <path d="m0-115-5 16 4-2-9 14 7-3-10 14 8-3-12 16 13-4-16 17 11-3-14 16 15-5-18 16 14-3-16 14 13-4-15 12 21-6-13 9L0-11l20 7-8-7 16 5-14-13 12 4-16-14 15 4-18-19 12 6-12-15 14 5L5-69l11 6L5-79l7 3L3-91l7 5-8-17 4 3Z" fill="currentColor" />
+      <path d="m-2-71-6 4m9 5 7 6m-10 5-11 7m13 8 13 9m-15 5-16 9m19-5 9 6" stroke="var(--paper)" stroke-width="1.4" />
+    </g>
+    <g id="ottawa-roof">
+      <path d="M-10 0v-36h20V0M-12-36l5-4 6-24 8 24 5 4Z" fill="var(--paper)" />
+      <path d="m-1-64 8 24 5 4H0Z" fill="currentColor" />
+      <path d="M-1-61v-11m-8 39H9m-13 7v9m8-9v9M-4-9v6m8-6v6" stroke-width="2" />
+    </g>
+  </defs>
+  <g class="sun">
+    <path fill="var(--yellow)" stroke="none" d="M215 94c0 25-19 46-46 46s-47-19-47-45c0-28 22-47 47-47s46 19 46 46Z"/>
+    <g stroke-width="1.5" opacity=".74">
+      <path d="M24 114h52m-28-6 32-1q7-9 20-5 9-21 27-11 11-8 19 4l23 2m-38 7h68m-89 8h42m40 55h43m-9-7h25q13-19 31-10 12-5 20 5l35 1m-76 7h36m31-96h22q8-11 17-6 12-17 31-5l23 2m-47 8h18"/>
+      <path d="M247 94q9-2 17 7 3-12 14-14m14-4q6-2 11 5 2-8 8-9m-29 31q5-2 10 3 1-7 8-8" stroke-width="2.4"/>
+    </g>
+  </g>
+  <g class="moon" stroke="none" fill="var(--yellow)">
+    <path transform="translate(127 -15)" d="M181 48a46 46 0 1 0 32 69 42 42 0 0 1-32-69Z"/>
+    {[[41,134],[87,70],[64,186],[104,150],[238,121],[178,36],[376,97],[274,165],[415,49],[515,79],[536,112],[599,39],[356,147],[146,82],[611,125],[224,54]].map(([cx,cy],i) =>
+      i%4===0 ? <path transform={`translate(${cx} ${cy})`} d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z"/> : <circle cx={cx} cy={cy} r={1+i%3*.55}/>)}
+  </g>
+  <!-- Far shore, trusses and abutments. -->
+  <g opacity=".55" stroke-width="1.3">
+    <path d="M4 222q34-18 53-10 10-12 21-4 26-10 39 0 34-13 49-8 9-9 21-2 9-5 13 0h14v-8h12v-6h10v11h17v-12h6l3-9 5 9h5v16l54 2m135-2 67 4 13-8 11 3 5-4 17 4 28-3 29-9" />
+    <path d="M37 222h256m-123-3h135m197 3h121" />
+  </g>
+  <g stroke-width="1.6">
+    <path d="m5 216 322-2M4 220l311-2m-292-3 30-30 60 13 59-28 49 1 57 27 31-8m-288 26 33-26 59 13 60-28 46 1 58 27 23-6" />
+    <path d="m50 215 4-25 14 24 13-18 15 19 17-12 16 11 14-25 16 26 14-40 24 40 22-39 13 39 17-24 14 24 14-12 13 12m-117-40v38m46-37v38m-22-39v39M54 223v10m119-13v16m-4-16v16m50-16v11m4-11v10" />
+  </g>
+  <!-- Parliament Hill, with the clock tower above the steep roofs. -->
+  <g stroke-width="1.6">
+    <path d="M330 210v-31h36v-8h27v-10h115v8h33v41" fill="var(--paper)" />
+    <path d="m333 180 12-18 22 1 12-14h36l9 14h69l10-15 33 2 9 27-41 1-14-3-98 1-27 5Z" fill="url(#ottawa-hatch)"/>
+    <path d="M332 184h208m-172-6 14-19 11 17m76 0 10-15 10 15m19 0 9-15 9 16" />
+    {Array.from({length:23},(_,i)=><path d={`M${339+i*9} 190v8`} stroke-width="3" />)}
+    <use href="#ottawa-roof" transform="translate(341 208) scale(.76)" />
+    <use href="#ottawa-roof" transform="translate(375 201)" />
+    <use href="#ottawa-roof" transform="translate(496 202) scale(.97)" />
+    <use href="#ottawa-roof" transform="translate(539 208) scale(.78)" />
+    <path d="M422 204v-96l-3-4h4l3-13h22l3 13h4l-3 5v95Z" fill="var(--paper)" />
+    <path d="M425 92 437 45l12 47Zm12-47v-25m0 1c8-5 13 5 22 0l-1 11c-9 4-14-6-21-1" />
+    <path d="m437 47 12 45h-11Zm10 61h5v88h-5Z" fill="currentColor"/>
+    <path d="M426 103h23m-24 6h24m-26 24h28m-27 6h27m-24 6v42m4-42v30m11-30v30m4-30v42M429 200v-12l7-9 7 9v12" />
+    <circle cx="435" cy="121" r="8.5" fill="var(--clock)" />
+    <path d="M431 117l4 4 4-3" stroke-width="1.8" />
+  </g>
+  <path d="m260 230 23-8q2-11 17-10 1-9 15-6 9-15 21-8 5-7 15-3 6-9 23-3 8-6 16 1 10-10 22 3l27 6q3-11 15-8 10-12 21-3 9-9 16 1 7-3 19 7 9-10 18 0 10-7 22 6l28-1 42 22-174 6Z" fill="var(--paper)" stroke-width="1.7"/>
+  <path d="M266 231q79-21 138-19l43-4 43 3 50-2 53 18Z" fill="url(#ottawa-hatch)" opacity=".75" />
+  <g stroke-width="1.5">
+    <path d="m5 237 388-4 224-5M156 247l93-2m-144 10h32m136-3 48-1m-132 10h27m17 10h55m42-28 106-2m-65 9 65-1m-41 7h73m-36 7h26m26-21 56-1m-10 9h41M39 258h15m270 9h37m105-2 24-1m-171 15h55m52-2h13m80-19h34M70 245l42-1" opacity=".65" />
+    {firs.map(([x,y,s])=><use href="#ottawa-fir" transform={`translate(${x} ${y}) scale(${s})`} />)}
+    <path d="M0 257q44 3 64 12l115 17 241 7 73-12 60-14 34-2 53-14v86H0Z" stroke="none" fill="var(--paper)"/>
+    <path d="M2 255q45 3 62 14l102 17m-164-24 43 6m-23 8 60 5m-26 4 49 5m385-7 58-14q47-5 90-19m-111 36 62-15m-23 14 70-15m-40 19 33-5M9 316l102 2m62-7h46m187 7 147-1m-45-11h75m-125 3h8M33 326l33 1m510-4h27" />
+  </g>
+</svg>
+<style>
+  .ottawa { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink-muted); --clock: var(--paper); }
+  .moon { display: none; }
+  :global(html[data-appearance="night"]) .ottawa { --clock: var(--yellow); }
+  :global(html[data-appearance="night"]) .sun { display: none; }
+  :global(html[data-appearance="night"]) .moon { display: block; }
+</style>

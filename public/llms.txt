@@ -12,7 +12,7 @@ Caretrics helps clinic teams track unpaid claims and follow up. On ClinicOperati
 - [What I'm building](https://robsaric.com/building/): the people and work behind Caretrics and CRXO.
 - [About](https://robsaric.com/about/): background, building companies, parenting, mentoring and the questions behind Rob's work.
 - [Archive](https://robsaric.com/archive/): earlier writing from 2009 to 2019, kept as written.
-- [Contact](https://robsaric.com/contact/): rob@caretrics.com
+- [Work with me](https://robsaric.com/contact/): Rob Saric and Raj Thukral offer part-time technology and security leadership through Togetheren. For a personal note, email rob@caretrics.com.
 - [What I believe](https://robsaric.com/principles/): personal principles about ownership, useful tools, human control and room for life.
 - [How I count](https://robsaric.com/how-i-counted/): methods and qualifications for the clinic findings.
 - [RSS](https://robsaric.com/rss.xml): published field notes.

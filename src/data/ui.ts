@@ -37,6 +37,7 @@ export const UI = {
     home: 'Back home',
     wordmarkLabel: 'Rob Saric, home',
     work: 'What I’m building',
+    workWithMe: 'Work with me',
     /** The mark is decorative: the wordmark beside it already names the site. */
     markAlt: '',
     fieldNotes: 'Writing',

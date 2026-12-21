@@ -1,12 +1,14 @@
-import { OG_SITE_CARD } from './og-card.mjs';
+import { DAY, NIGHT, OG_SITE_CARD } from './og-card.mjs';
 import { SITE } from './site';
 
 /** Approved personal positioning. Article bodies remain in their content collections. */
 export const EDITORIAL = {
   hero: {
-    identity: 'Co-founder & CEO of Caretrics · Ottawa',
-    heading: OG_SITE_CARD.heading,
-    lead: 'I build for people with a business to run and a life to get home to. At Caretrics, I work with practitioners who see patients and run the clinic. At CRXO, I help small teams check what their coding agents have connected.',
+    identity: 'Co-founder & CEO of Caretrics',
+    day: DAY,
+    night: NIGHT,
+    lead: 'I build software for people with a business to run and a life to get home to.',
+    place: 'Ottawa, Ontario',
     analogLink: 'Why I want my analog life back',
     portraitAlt: 'Rob Saric in a blue blazer',
   },
@@ -42,14 +44,18 @@ export const EDITORIAL = {
     caretrics: {
       name: 'Caretrics',
       status: 'Co-founder & CEO',
-      body: 'For clinic teams. See which claims need a call, who followed up last and what’s still open.',
+      with: 'with Kate Giesbrecht',
+      question: 'Did anyone call about this claim?',
+      body: 'Kate runs a clinic and sees patients. We built Caretrics so the next person to pick up an unpaid claim can see who called, what the payer said and when to try again.',
       link: 'Explore Caretrics',
       href: SITE.caretricsUrl,
     },
     crxo: {
       name: 'CRXO',
       status: 'AI security',
-      body: 'For small teams building with AI. Check which tools your product connects to, what they can access and what to review first.',
+      with: 'with Raj Thukral',
+      question: 'What did my coding agent wire in?',
+      body: 'Raj and I built CRXO to check which AI services a product connects to and what its agents have permission to do. We run it on Caretrics, too.',
       link: 'Visit CRXO',
       href: SITE.crxoUrl,
     },
@@ -87,6 +93,7 @@ export const EDITORIAL = {
       example: 'We use it on Caretrics. Our public report shows which AI providers CRXO found in a particular version of our code. When someone asks how long a provider keeps their data, we also need to check the agreement for our account.',
       reportLink: 'See the Caretrics security report',
       reportHref: 'https://crxo.com/trust/caretrics',
+      workingTogether: 'Raj and I also work directly with teams through Togetheren. If a customer is asking questions about your software and you’re unsure what you can promise, that’s a good place to start.',
     },
     skillnav: {
       heading: 'Testing SkillNav with Rene.',
@@ -100,7 +107,7 @@ export const EDITORIAL = {
   },
   personal: {
     heading: 'A little about me.',
-    body: 'I’m a founder and dad in Ottawa. I care about the people trying to make a business work, and the lives they’re trying to make room for.',
+    body: 'My dad worked midnights for thirty years. He’d come home and make me breakfast before school. Now that I’m a dad, I think a lot about what it took to be there.',
     bodyTwo: 'One thing I miss about the 1990s is how much easier it was to give someone your whole evening. I want more of that time with my family, my friends and the people around me.',
     link: 'A little more about me',
   },
@@ -142,8 +149,8 @@ export const EDITORIAL = {
     email: 'Or write to me',
   },
   newsletter: {
-    heading: 'Digital days.',
-    headingAccent: 'Analog nights.',
+    heading: DAY,
+    headingAccent: NIGHT,
     body: 'What I’m learning about building small companies, making sense of AI, and making time for the people in our lives. Get new essays by email.',
     action: 'Send me the next essay',
     cadence: 'Confirm your email, then hear from me when I have something worth sharing. Unsubscribe whenever you like.',
@@ -159,8 +166,15 @@ export const EDITORIAL = {
     authorDetail: 'Founder, dad, champion of small teams.',
   },
   contact: {
-    heading: 'Tell me what you’re working on.',
-    body: 'A problem you keep coming back to, a different view on something I wrote, or an idea for working together. I’d like to hear it.',
+    heading: 'Work with me.',
+    description: 'Work with Rob Saric and Raj Thukral through Togetheren for part-time technology and security leadership, or write to Rob directly.',
+    opening: 'Should we build this ourselves?',
+    approach: 'Before I answer, I’d like to watch someone do the job once. Where do they have to stop? Whose answer are they waiting for? Sometimes changing one step saves a team from having to maintain another piece of software.',
+    body: 'At Togetheren, Raj Thukral and I work alongside your team on one monthly retainer. I lead product and technology. Raj leads security and risk.',
+    invitation: 'Bring one decision to a 15-minute conversation with me. If there’s a fit, Raj joins us to plan the first month.',
+    action: 'How we work at Togetheren',
+    personal: 'Just want to write?',
+    note: 'Tell me what you’re building, what’s happening at your clinic or where you disagree with something I wrote.',
   },
   footer: {
     line: OG_SITE_CARD.heading,

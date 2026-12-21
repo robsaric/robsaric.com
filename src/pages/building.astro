@@ -8,6 +8,7 @@ import followup from '../assets/images/caretrics-followup-demo.webp';
 import followupMobile from '../assets/images/caretrics-followup-demo-mobile.webp';
 import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
+import { UI } from '../data/ui';
 const B = E.building;
 ---
 <BaseLayout title={B.title} description={B.description} theme="warm">
@@ -63,6 +64,7 @@ const B = E.building;
       <p>{B.crxo.body}</p>
       <p>{B.crxo.example}<br /><a class="text-link" href={B.crxo.reportHref}>{B.crxo.reportLink}<Arrow diagonal /></a></p>
       <a class="text-link" href={E.work.crxo.href}>{E.work.crxo.link}<Arrow diagonal /></a>
+      <p class="working-together">{B.crxo.workingTogether}<br /><a class="text-link" href="/contact/">{UI.nav.workWithMe}<Arrow /></a></p>
     </section>
 
     <section id="skillnav" class="project-brief skillnav-project" aria-labelledby="skillnav-title">
@@ -119,6 +121,7 @@ const B = E.building;
   .thinking p:last-child { margin-bottom: 0; }
   .project-brief { border-top: 1px solid var(--rule); padding-block: 40px 48px; }
   .project-brief .project-identity { margin-bottom: 20px; }
+  .working-together { margin: 20px 0 0; padding-left: 22px; border-left: 3px solid var(--yellow); }
   .skillnav-project h2 { font-size: 25px; margin-bottom: 12px; }
   .why { display: grid; grid-template-columns: minmax(0, 720px) minmax(200px, 350px); gap: 80px; align-items: center; padding-block: 64px; border-top: 1px solid var(--rule); }
   .why figure { margin: 0; }
