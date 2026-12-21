@@ -4,12 +4,22 @@ import { SITE } from './site';
 /** Approved personal positioning. Article bodies remain in their content collections. */
 export const EDITORIAL = {
   hero: {
-    identity: 'Co-founder & CEO of Caretrics',
     day: DAY,
     night: NIGHT,
-    lead: 'I build software for people with a business to run and a life to get home to.',
+    lead: 'I’m Rob, a founder and a dad. I write about the work I can hand off to AI and what’s worth closing my laptop for.',
     place: 'Ottawa, Ontario',
-    analogLink: 'Why I want my analog life back',
+    working: 'Rob working on his laptop by a window overlooking Ottawa.',
+    reading: 'Rob reading a book beside the same window at night.',
+    pause: 'Pause background motion',
+    resume: 'Resume background motion',
+    thinking: 'What I’m thinking',
+    newsletter: 'Get the newsletter',
+    newsletterShort: 'Newsletter',
+    excerpts: {
+      '/writing/i-want-my-analog-life-back/': 'Why a QR code in a children’s book bothers me, and what that has to do with the way we use AI at work.',
+      '/writing/what-should-a-dashboard-do/': 'I built a dashboard that clinic owners liked showing off to their friends. It didn’t do much to help them run the clinic.',
+      '/writing/help-me-know-what-to-ask-next/': 'I built a tool that could answer questions about a business. Then I learned how hard it was to know what to ask.',
+    },
     portraitAlt: 'Rob Saric in a blue blazer',
   },
   writing: {
@@ -43,15 +53,11 @@ export const EDITORIAL = {
   work: {
     caretrics: {
       name: 'Caretrics',
-      question: 'Who takes care of the clinic?',
-      body: 'I want practitioners to be able to own a clinic and still spend their days seeing patients. Caretrics gives the team a weekly view of unpaid visits and patients due back, so the owner doesn’t have to piece it all together at night.',
       link: 'Explore Caretrics',
       href: SITE.caretricsUrl,
     },
     crxo: {
       name: 'CRXO',
-      question: 'Can I stand behind the code AI wrote?',
-      body: 'When I use AI to build software, I’m still the one who has to tell a customer where their data goes. CRXO shows small teams which AI services their code connects to and what their agents can access. We use it on Caretrics.',
       link: 'Visit CRXO',
       href: SITE.crxoUrl,
     },
@@ -163,11 +169,11 @@ export const EDITORIAL = {
   newsletter: {
     heading: DAY,
     headingAccent: NIGHT,
-    body: 'What I’m learning about building small companies, making sense of AI, and making time for the people in our lives. Get new essays by email.',
+    body: 'In my newsletter, I share how I use AI to run a small business and how I switch off afterwards. Some nights there’s a board game on the kitchen table. Other nights it’s covered in craft supplies.',
     action: 'Send me the next essay',
     cadence: 'Confirm your email, then hear from me when I have something worth sharing. Unsubscribe whenever you like.',
     sample: 'Read an essay first',
-    sampleHref: '/writing/what-should-a-dashboard-do/',
+    sampleHref: '/writing/i-want-my-analog-life-back/',
     follow: 'Or follow on LinkedIn',
   },
   article: {

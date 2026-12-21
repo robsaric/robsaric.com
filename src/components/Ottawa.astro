@@ -100,7 +100,8 @@ const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.
   @media (prefers-reduced-motion: no-preference) {
     .snow { animation: fall 9s linear infinite paused; }
     .large { animation-duration: 5.5s; }
-    :global(.riverbank:has([data-state="playing"])) .snow { animation-play-state: running; }
+    :global(.desk-scene) .snow { animation-play-state: var(--weather-state, paused); }
+    :global(.hometown:not(.desk-scene) .riverbank:has([data-state="playing"])) .snow { animation-play-state: running; }
     @keyframes fall {
       0% { transform: translate(0, 0); }
       50% { transform: translate(22px, 72px); }
