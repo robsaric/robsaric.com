@@ -9,7 +9,7 @@ function setup(variant = 'runner', reduced = false, still = false, sprite = '/il
   const stage = { clientWidth: 280 };
   const button = { hidden: true, dataset: {}, setAttribute(k,v) { this[k]=v; }, addEventListener(k,v) { buttonEvents.set(k,v); } };
   const scene = { dataset: { inkCharacter: variant, sprite }, hasAttribute: () => still,
-    querySelector: name => name === '[data-ink-pose]' ? pose : name === '.ink-stage' ? stage : variant === 'runner' ? button : null };
+    querySelector: name => name === '[data-ink-pose]' ? pose : name === '.ink-stage' ? stage : ['runner','skier'].includes(variant) ? button : null };
   const preference = { matches: reduced, addEventListener: (k,v) => events.set('preference:'+k,v) };
   const document = { hidden: false, documentElement: { dataset: { appearance: 'day' } }, querySelectorAll: () => [scene], addEventListener: (k,v) => events.set(k,v) };
   const window = { addEventListener: (k,v) => events.set(k,v), setTimeout: (cb,ms) => { timers.set(++id,{cb,ms}); return id; } };
@@ -21,7 +21,8 @@ function setup(variant = 'runner', reduced = false, still = false, sprite = '/il
   window.IntersectionObserver = globals.IntersectionObserver;
   const saved = Object.fromEntries(Object.keys(globals).map(k => [k,Object.getOwnPropertyDescriptor(globalThis,k)]));
   for (const [key,value] of Object.entries(globals)) Object.defineProperty(globalThis,key,{ configurable: true, writable: true, value });
-  initializeInkCharacters({ pause: 'Pause runner animation', resume: 'Resume runner animation' });
+  initializeInkCharacters({ pause: 'Pause runner animation', resume: 'Resume runner animation' },
+    { pause: 'Pause skiing', resume: 'Resume skiing' });
   return { pose, scene, button, document, preference, scheduled, timers, preloaded: events.get('preloaded'),
     visible(value) { observer?.([{ isIntersecting: value, intersectionRatio: value ? 1 : 0 }]); },
     event(name) { events.get(name)?.(); },
@@ -31,6 +32,19 @@ function setup(variant = 'runner', reduced = false, still = false, sprite = '/il
   };
 }
 
+test('skier stops to look up, respects pause, night mode and reduced motion', () => {
+  const f = setup('skier', false, false, '/illustrations/rob-ink/holiday-runner.webp');
+  try {
+    f.visible(true); f.frame(300); assert.equal(f.scene.dataset.frame, '3');
+    f.frame(2000); assert.equal(f.scene.dataset.frame, '15');
+    f.click(); assert.equal(f.button['aria-label'], 'Resume skiing'); assert.equal(f.scheduled.size, 0);
+    f.frame(6000); f.click(); f.frame(6100); assert.equal(f.scene.dataset.frame, '15');
+    f.document.documentElement.dataset.appearance = 'night'; f.event('appearancechange');
+    assert.equal(f.scheduled.size, 0);
+    f.preference.matches = true; f.event('preference:change');
+    assert.equal(f.scene.dataset.frame, '3'); assert.equal(f.button.hidden, true);
+  } finally { f.close(); }
+});
 test('seasonal runner preloads the same sheet as its initial still', () => {
   const sprite = '/illustrations/rob-ink/holiday-runner.webp';
   const f = setup('runner', false, false, sprite);

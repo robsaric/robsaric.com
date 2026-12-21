@@ -32,6 +32,10 @@ export const UI = {
     pause: 'Pause runner animation',
     resume: 'Resume runner animation',
   },
+  skier: {
+    pause: 'Pause skiing and snowfall',
+    resume: 'Resume skiing and snowfall',
+  },
   nav: {
     primaryLabel: 'Primary navigation',
     home: 'Back home',

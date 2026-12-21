@@ -1,6 +1,18 @@
-type Variant = 'runner' | 'evening' | 'reader' | 'wrong-turn';
+type Variant = 'runner' | 'skier' | 'evening' | 'reader' | 'wrong-turn';
 type Pose = { at: number; frame: number; travel: number; opacity?: number; lift?: number };
 const sequences: Record<Variant, { duration: number; count: number; resting: number; poses: Pose[] }> = {
+  // The skier glides to a stop, catches the reader's eye, then pushes off.
+  // The cut between the two passes happens beyond the edges of the drawing.
+  skier: { duration: 9700, count: 16, resting: 3, poses: [
+    { at: 0, frame: 3, travel: .10 }, { at: 820, frame: 12, travel: .37 },
+    { at: 1270, frame: 11, travel: .47 }, { at: 1690, frame: 14, travel: .50 },
+    { at: 1900, frame: 15, travel: .50 }, { at: 3700, frame: 14, travel: .50 },
+    { at: 3910, frame: 11, travel: .50 }, { at: 4500, frame: 12, travel: .54 },
+    { at: 4880, frame: 3, travel: .66 }, { at: 6460, frame: 12, travel: 1.25 },
+    { at: 7400, frame: 3, travel: 1.71 }, { at: 7400, frame: 3, travel: -.82 },
+    { at: 8500, frame: 12, travel: -.38 }, { at: 9210, frame: 3, travel: -.09 },
+    { at: 9700, frame: 3, travel: .10 },
+  ] },
   runner: { duration: 9380, count: 16, resting: 0, poses: [
     { at: 0, frame: 0, travel: 0 }, { at: 500, frame: 1, travel: .02 },
     { at: 680, frame: 2, travel: .06 }, { at: 860, frame: 3, travel: .1 },
@@ -39,7 +51,8 @@ const sequences: Record<Variant, { duration: number; count: number; resting: num
   ] },
 };
 
-export function initializeInkCharacters(labels: { pause: string; resume: string }) {
+type MotionLabels = { pause: string; resume: string };
+export function initializeInkCharacters(runner: MotionLabels, skier: MotionLabels) {
   document.querySelectorAll<HTMLElement>('[data-ink-character]').forEach(scene => {
     const variant = scene.dataset.inkCharacter as Variant;
     const definition = sequences[variant];
@@ -47,10 +60,11 @@ export function initializeInkCharacters(labels: { pause: string; resume: string 
     const pose = scene.querySelector<HTMLElement>('[data-ink-pose]');
     const stage = scene.querySelector<HTMLElement>('.ink-stage');
     const button = scene.querySelector<HTMLButtonElement>('[data-ink-toggle]');
+    const labels = variant === 'skier' ? skier : runner;
     if (!definition || !sprite || !pose || !stage || scene.hasAttribute('data-still')) return;
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    const looping = variant === 'runner';
-    const cycle = definition.duration + (looping ? 8000 : 0);
+    const looping = variant === 'runner' || variant === 'skier';
+    const cycle = definition.duration + (variant === 'runner' ? 8000 : 0);
     let visible = false, ready = false, running = false, paused = false, complete = false;
     let elapsed = 0, started = 0, raf = 0, timer = 0;
     const draw = (time: number) => {
@@ -100,7 +114,7 @@ export function initializeInkCharacters(labels: { pause: string; resume: string 
       if (button) button.hidden = preference.matches || !ready;
       if (preference.matches) { stop(); rest(); scene.dataset.state = 'reduced'; return; }
       const night = document.documentElement.dataset.appearance === 'night';
-      const wrongAppearance = variant === 'runner' ? night : variant === 'reader' ? !night : false;
+      const wrongAppearance = looping ? night : variant === 'reader' ? !night : false;
       if (!ready || !visible || document.hidden || paused || wrongAppearance) { stop(); scene.dataset.state = 'paused'; return; }
       if (!complete && !running) { started = performance.now(); running = true; raf = requestAnimationFrame(tick); }
     };

@@ -5,7 +5,7 @@ import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
 import { UI } from '../data/ui';
 import Arrow from '../components/Arrow.astro';
-import portrait from '../assets/images/rob-portrait.jpg';
+import portrait from '../assets/images/rob-saric-512.webp';
 const C = E.contact;
 ---
 <BaseLayout title={UI.nav.workWithMe} description={C.description}>
@@ -19,10 +19,9 @@ const C = E.contact;
         <p>{C.invitation}</p>
         <a class="action" href={SITE.togetherenUrl}>{C.action}<Arrow diagonal /></a>
       </div>
-      <Image src={portrait} alt={E.hero.portraitAlt} width={400} height={480}
-        widths={[120, 400, 800]} sizes="(max-width: 767px) 60px, 32vw" loading="eager" />
+      <Image src={portrait} alt={C.portraitAlt} width={512} height={512} loading="eager" format="webp" quality="max" />
     </section>
-    <section class="mail" aria-labelledby="mail-title">
+    <section id="write" class="mail" aria-labelledby="mail-title">
       <h2 id="mail-title">{C.personal}</h2>
       <div>
         <p>{C.note}</p>

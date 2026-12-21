@@ -1,9 +1,28 @@
 ---
-/** The same riverbank in two lights. The existing ink character runs along the path. */
+/** The same riverbank in two lights. */
+interface Props { winter?: boolean }
+const { winter } = Astro.props;
 const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.72],[570,272,.58],[14,261,.68],[37,262,.46],[55,268,.35]];
 ---
 <svg class="ottawa" viewBox="0 0 640 340" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
   <defs>
+    {winter && <>
+      <pattern id="flurries" width="158" height="144" patternUnits="userSpaceOnUse">
+        <g stroke="none" fill="var(--flake)">
+          <circle cx="23" cy="21" r="2.4" /><circle cx="92" cy="119" r="2.8" />
+          <circle cx="60" cy="86" r="1.7" /><circle cx="139" cy="54" r="2.2" />
+          <circle cx="99" cy="32" r="1.5" /><circle cx="42" cy="125" r="1.3" />
+          <circle cx="152" cy="137" r="1.8" /><circle cx="12" cy="68" r="1.6" />
+        </g>
+        <path d="M66 36v11m-5-8 10 5m-10 0 10-5m53 41v8m-4-6 8 4m0-4-8 4" stroke="var(--flake)" stroke-width="1.6" />
+      </pattern>
+      <pattern id="powder" width="215" height="144" patternUnits="userSpaceOnUse">
+        <g fill="white" stroke="var(--flake)" stroke-width=".8">
+          <circle cx="13" cy="24" r="3.2" /><circle cx="78" cy="63" r="3.5" />
+          <circle cx="136" cy="126" r="2.5" /><circle cx="187" cy="45" r="2.6" />
+        </g>
+      </pattern>
+    </>}
     <pattern id="ottawa-hatch" width="5" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
       <path d="M1 0v7" stroke-width="1.3" />
     </pattern>
@@ -11,6 +30,7 @@ const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.
       <path d="M1 0 0-117" stroke-width="2.2" />
       <path d="m0-115-5 16 4-2-9 14 7-3-10 14 8-3-12 16 13-4-16 17 11-3-14 16 15-5-18 16 14-3-16 14 13-4-15 12 21-6-13 9L0-11l20 7-8-7 16 5-14-13 12 4-16-14 15 4-18-19 12 6-12-15 14 5L5-69l11 6L5-79l7 3L3-91l7 5-8-17 4 3Z" fill="currentColor" />
       <path d="m-2-71-6 4m9 5 7 6m-10 5-11 7m13 8 13 9m-15 5-16 9m19-5 9 6" stroke="var(--paper)" stroke-width="1.4" />
+      {winter && <path d="m-6-90 6-10 5 9m-16 18 10-11 9 8m-21 20 8-7m9 3 11 9m-23 3-9 11m20-5 16 12m-23-2-18 13" stroke="var(--snow)" stroke-width="5.5" />}
     </g>
     <g id="ottawa-roof">
       <path d="M-10 0v-36h20V0M-12-36l5-4 6-24 8 24 5 4Z" fill="var(--paper)" />
@@ -22,7 +42,7 @@ const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.
     <path fill="var(--yellow)" stroke="none" d="M215 94c0 25-19 46-46 46s-47-19-47-45c0-28 22-47 47-47s46 19 46 46Z"/>
     <g stroke-width="1.5" opacity=".74">
       <path d="M24 114h52m-28-6 32-1q7-9 20-5 9-21 27-11 11-8 19 4l23 2m-38 7h68m-89 8h42m40 55h43m-9-7h25q13-19 31-10 12-5 20 5l35 1m-76 7h36m31-96h22q8-11 17-6 12-17 31-5l23 2m-47 8h18"/>
-      <path d="M247 94q9-2 17 7 3-12 14-14m14-4q6-2 11 5 2-8 8-9m-29 31q5-2 10 3 1-7 8-8" stroke-width="2.4"/>
+      {!winter && <path d="M247 94q9-2 17 7 3-12 14-14m14-4q6-2 11 5 2-8 8-9m-29 31q5-2 10 3 1-7 8-8" stroke-width="2.4"/>}
     </g>
   </g>
   <g class="moon" stroke="none" fill="var(--yellow)">
@@ -30,6 +50,7 @@ const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.
     {[[41,134],[87,70],[64,186],[104,150],[238,121],[178,36],[376,97],[274,165],[415,49],[515,79],[536,112],[599,39],[356,147],[146,82],[611,125],[224,54]].map(([cx,cy],i) =>
       i%4===0 ? <path transform={`translate(${cx} ${cy})`} d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z"/> : <circle cx={cx} cy={cy} r={1+i%3*.55}/>)}
   </g>
+  {winter && <rect class="snow fine" x="-30" y="-144" width="670" height="420" stroke="none" fill="url(#flurries)" />}
   <!-- Far shore, trusses and abutments. -->
   <g opacity=".55" stroke-width="1.3">
     <path d="M4 222q34-18 53-10 10-12 21-4 26-10 39 0 34-13 49-8 9-9 21-2 9-5 13 0h14v-8h12v-6h10v11h17v-12h6l3-9 5 9h5v16l54 2m135-2 67 4 13-8 11 3 5-4 17 4 28-3 29-9" />
@@ -64,11 +85,26 @@ const firs = [[566,249,.46],[588,251,.68],[551,257,.44],[621,265,1.1],[603,267,.
     <path d="M0 257q44 3 64 12l115 17 241 7 73-12 60-14 34-2 53-14v86H0Z" stroke="none" fill="var(--paper)"/>
     <path d="M2 255q45 3 62 14l102 17m-164-24 43 6m-23 8 60 5m-26 4 49 5m385-7 58-14q47-5 90-19m-111 36 62-15m-23 14 70-15m-40 19 33-5M9 316l102 2m62-7h46m187 7 147-1m-45-11h75m-125 3h8M33 326l33 1m510-4h27" />
   </g>
+  {winter && <g>
+    <path d="M1 280q66-8 129 8 62-11 161 4t207-8q76-17 141-13v69H1Z" stroke="none" fill="var(--snow)" />
+    <path d="M3 279q66-8 128 9 61-11 148 3m97 7q54-1 120-14t140-12M11 321l252-1m12 0h61m-303 8h180m176-7 181-2m-126 8h176" stroke="var(--flake)" stroke-width="1.5" />
+    <rect class="snow large" x="-40" y="-144" width="680" height="484" stroke="none" fill="url(#powder)" />
+  </g>}
 </svg>
 <style>
-  .ottawa { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink-muted); --clock: var(--paper); }
+  .ottawa { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink-muted); --clock: var(--paper); --flake: #9cb3bf; --snow: #fff; }
   .moon { display: none; }
-  :global(html[data-appearance="night"]) .ottawa { --clock: var(--yellow); }
+  :global(html[data-appearance="night"]) .ottawa { --clock: var(--yellow); --flake: #acc0cd; --snow: #3e464c; }
   :global(html[data-appearance="night"]) .sun { display: none; }
   :global(html[data-appearance="night"]) .moon { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .snow { animation: fall 9s linear infinite paused; }
+    .large { animation-duration: 5.5s; }
+    :global(.riverbank:has([data-state="playing"])) .snow { animation-play-state: running; }
+    @keyframes fall {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(22px, 72px); }
+      100% { transform: translate(0, 144px); }
+    }
+  }
 </style>
