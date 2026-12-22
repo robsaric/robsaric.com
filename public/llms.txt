@@ -1,12 +1,12 @@
 # Rob Saric
 
-> Rob Saric is the co-founder and CEO of Caretrics in Ottawa. He writes about building businesses for small teams and making time for family and community.
+> Rob Saric is a founder and dad in Ottawa. In Digital days. Analog nights. he writes about using AI at work and making time for family and community.
 
 Caretrics helps practitioners run their clinics while they care for patients. On ClinicOperations, Rob and his Caretrics co-founder Kate Giesbrecht, a clinician and clinic owner, ask other owners what they’ve learned since opening their doors. Rob and security leader Raj Thukral build CRXO to help small teams check the AI connections and permissions in their code.
 
 ## Pages
 
-- [Home](https://robsaric.com/): personal perspective, selected writing, current work and contact.
+- [Home](https://robsaric.com/): selected essays and the Digital days. Analog nights. newsletter.
 - [Writing](https://robsaric.com/writing/): recent field notes and selected earlier essays. Original dates remain visible.
 - [Toolbox](https://robsaric.com/toolbox/): four guides to drafting in your own voice, reviewing dashboards, finding delays in a service and updating Attio from meeting notes.
 - [What I'm building](https://robsaric.com/building/): the people and work behind Caretrics and CRXO.

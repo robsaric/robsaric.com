@@ -9,7 +9,7 @@ export const SITE = {
   name: 'Rob Saric',
   title: `Rob Saric · ${OG_SITE_CARD.heading}`,
   description:
-    'Rob Saric builds Caretrics for clinic teams and CRXO for people building with AI. He writes about running small businesses and making time for life outside work.',
+    'Rob Saric writes about using AI to run a small business and making time for family, friends and life away from a screen. Read his essays and get the newsletter.',
   url: 'https://robsaric.com',
   locale: 'en',
   author: {

@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import poses from '../assets/illustrations/rob-desk-story.png';
+import { EDITORIAL as E } from '../data/editorial';
+---
+<div class="desk" data-desk>
+  <span class="visually-hidden">
+    <span class="working">{E.hero.working}</span>
+    <span class="reading">{E.hero.reading}</span>
+  </span>
+  <Picture src={poses} alt="" formats={['avif']} fallbackFormat="webp" quality={65}
+    widths={[720, 1026, 1242]} sizes="(max-width: 544px) 135vw, (max-width: 767px) 700px, (max-width: 1280px) 70vw, 864px"
+    loading="eager" />
+  <svg class="steam" viewBox="0 0 48 66" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+    <path d="M12 60c19-20-14-23 3-42" />
+    <path d="M31 49c17-17-12-25 2-42" />
+  </svg>
+</div>
+<script>
+  const desk = document.querySelector<HTMLElement>('[data-desk]');
+  const scene = desk?.closest('figure');
+  const control = scene?.querySelector<HTMLButtonElement>('[data-weather]');
+  const image = desk?.querySelector('img');
+  if (desk && scene && control && image && 'IntersectionObserver' in window) {
+    // Start the clock only once the illustration can be seen.
+    let inView = false;
+    const sync = () => scene.toggleAttribute('data-visible', inView && !document.hidden);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .65;
+      sync();
+    }, { threshold: .65 }).observe(desk);
+    document.addEventListener('visibilitychange', sync);
+    const ready = () => desk.toggleAttribute('data-ready', image.naturalWidth > 0);
+    if (image.complete) ready();
+    else image.addEventListener('load', ready, { once: true });
+
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      const paused = control.dataset.paused !== 'true';
+      control.dataset.paused = String(paused);
+      const label = (paused ? control.dataset.play : control.dataset.stop)!;
+      control.title = label;
+      control.setAttribute('aria-label', label);
+      if (!paused) ready();
+    });
+    // A theme change while paused should show the new still, never a half-closed lid.
+    document.addEventListener('appearancechange', () => {
+      if (control.dataset.paused === 'true') desk.removeAttribute('data-ready');
+    });
+  }
+</script>
+<style>
+  .desk { position: absolute; width: 48%; bottom: -1%; left: 5%; aspect-ratio: 1; overflow: hidden; }
+  .desk :global(img) { display: block; width: 300%; max-width: none; height: auto; }
+  .steam { position: absolute; width: 6%; bottom: 53.5%; left: 82%; }
+  .reading, :global(html[data-appearance="night"]) .working { display: none; }
+  :global(html[data-appearance="night"]) .reading { display: inline; }
+  :global(html[data-appearance="night"]) .desk :global(img) {
+    transform: translate(-66.666667%, -66.666667%);
+    filter: sepia(.16) brightness(.9);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* Three rows of ink poses. Only change whole frames, never slide between them. */
+    .desk[data-ready] :global(img) { animation: glance 18s step-end infinite var(--weather-state, paused); }
+    :global(html[data-appearance="night"]) .desk[data-ready] :global(img) {
+      animation: close-and-read 2.5s step-end forwards var(--weather-state, paused);
+    }
+    @keyframes glance {
+      0%, 20%, 100% { transform: translate(0, 0); }
+      9%, 19% { transform: translate(-33.333333%, 0); }
+      10% { transform: translate(-66.666667%, 0); }
+    }
+    @keyframes close-and-read {
+      0% { transform: translate(0, 0); }
+      10% { transform: translate(0, -33.333333%); }
+      26% { transform: translate(-33.333333%, -33.333333%); }
+      35% { transform: translate(-66.666667%, -33.333333%); }
+      56% { transform: translate(0, -66.666667%); }
+      76% { transform: translate(-33.333333%, -66.666667%); }
+      100% { transform: translate(-66.666667%, -66.666667%); }
+    }
+    .steam path { animation: rise 3s ease-in-out infinite var(--weather-state, paused); }
+    .steam path + path { animation-delay: -1.6s; }
+    @keyframes rise {
+      0% { opacity: 0; transform: translateY(8px); }
+      35%, 65% { opacity: .9; }
+      100% { opacity: 0; transform: translateY(-12px); }
+    }
+  }
+</style>

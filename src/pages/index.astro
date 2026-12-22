@@ -3,70 +3,85 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import Ottawa from '../components/Ottawa.astro';
+import DeskStory from '../components/DeskStory.astro';
 import AppearanceControl from '../components/AppearanceControl.astro';
-import ReadingList from '../components/ReadingList.astro';
-import FeaturedEssay from '../components/FeaturedEssay.astro';
 import EditorialCharacter from '../components/EditorialCharacter.astro';
 import HalloweenCharacter from '../components/HalloweenCharacter.astro';
-import { HERO_SCENE } from '../data/hero-scenes';
-
+import { DESK_SNOW, HERO_SCENE } from '../data/hero-scenes';
 import Connect from '../components/Connect.astro';
 import hiking from '../assets/images/rob-hiking.jpg';
 import { EDITORIAL as E } from '../data/editorial';
 import { SITE } from '../data/site';
-import { getEarlierWriting, getRecentWriting } from '../lib/editorial';
-const [earlier, recent] = await Promise.all([getEarlierWriting(), getRecentWriting()]);
-const featured = recent.find(item => item.href === E.writing.featuredHref);
-// The supporting essays broaden the view beyond the featured essay.
-const selections = [
-  recent.find(item => item.href === E.writing.supportingHref) ?? earlier[2],
-  recent.find(item => item.href === E.writing.analogHref) ?? earlier[0],
-].filter((item): item is NonNullable<typeof item> => Boolean(item));
+import { UI } from '../data/ui';
+import { getRecentWriting } from '../lib/editorial';
+
+const atDesk = HERO_SCENE === 'desk';
+const newsletter = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT?.trim();
+const excerpts: Readonly<Record<string, string>> = E.hero.excerpts;
+const writing = await getRecentWriting();
+const lead = writing.find(item => item.href === E.writing.analogHref);
+const selections = (lead ? [lead, ...writing.filter(item => item !== lead)] : writing).slice(0, 3);
 const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, url: SITE.url, jobTitle: SITE.author.jobTitle, sameAs: [SITE.links.linkedin, SITE.links.github] };
 ---
 <BaseLayout jsonLd={personJsonLd} theme="warm">
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="hero-identity">{E.hero.identity}</p>
       <h1>{E.hero.day} <em>{E.hero.night}</em></h1>
       <p class="hero-lead">{E.hero.lead}</p>
-      <a class="text-link" href={E.writing.analogHref}>{E.hero.analogLink}<Arrow /></a>
+      <div id="work">
+        {/* Old project bookmarks now lead to the single Building invitation. */}
+        {['caretrics', 'crxo', 'togetheren', 'skillnav'].map(id => <span id={id} class="bookmark" />)}
+        <a class="text-link" href="/building/">{UI.nav.work}<Arrow /></a>
+      </div>
     </div>
-    <figure class="hometown">
+    <figure class:list={['hometown', { 'desk-scene': atDesk }]}>
       <div class="riverbank">
-        <Ottawa winter={HERO_SCENE === 'winter'} />
-        {HERO_SCENE === 'halloween' ? <HalloweenCharacter /> : <>
-          <div class="day-character"><EditorialCharacter variant={HERO_SCENE === 'winter' ? 'skier' : 'runner'} holiday={HERO_SCENE === 'holiday'} /></div>
-          <div class="night-character"><EditorialCharacter variant="reader" /></div>
+        <div class="view">
+          <Ottawa winter={HERO_SCENE === 'winter' || (atDesk && DESK_SNOW)} />
+        </div>
+        {atDesk ? <DeskStory /> : HERO_SCENE === 'halloween' ? <HalloweenCharacter /> : <>
+          <div class="day-character">
+            <EditorialCharacter variant={HERO_SCENE === 'winter' ? 'skier' : 'runner'} holiday={HERO_SCENE === 'holiday'} />
+          </div>
+          <div class="night-character">
+            <span class="visually-hidden">{E.hero.reading}</span>
+            <EditorialCharacter variant="reader" />
+          </div>
         </>}
       </div>
       <figcaption>
-        <span>{E.hero.place}</span>
+        <span class="place">{E.hero.place}</span>
         <div class="scene-switch"><AppearanceControl id="scene-appearance" /></div>
+        {atDesk && <button class="ink-toggle" type="button" data-weather data-paused="false" hidden
+          title={E.hero.pause} aria-label={E.hero.pause} data-play={E.hero.resume} data-stop={E.hero.pause}>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path class="ink-pause" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"/>
+            <path class="ink-play" d="m5 3 8 5-8 5Z" fill="currentColor"/>
+          </svg>
+        </button>}
       </figcaption>
     </figure>
   </section>
 
-  <section id="work" class="work wrap" aria-labelledby="work-title">
-    <h2 id="work-title" class="work-heading">
-      <a id="skillnav" href="/building/">{E.building.heading}<Arrow /></a>
-    </h2>
-    <ul id="togetheren" class="project-list">
-      {Object.entries(E.work).map(([id, project]) => (
-        <li id={id}>
-          <a class="text-link" href={`/building/#${id}`}>{project.name}<Arrow /></a>
-          <h3>{project.question}</h3>
-          <p>{project.body}</p>
+  <section id="start-here" class="writing wrap" aria-labelledby="writing-title">
+    <div class="writing-title">
+      <h2 id="writing-title"><a href="/writing/">{E.hero.thinking}<Arrow /></a></h2>
+      {newsletter && <a class="text-link" href="#newsletter">
+        <span class="long">{E.hero.newsletter}</span>
+        <span class="short">{E.hero.newsletterShort}</span>
+      </a>}
+    </div>
+    <ol class="selections">
+      {selections.map(item => (
+        <li data-writing-entry>
+          <a href={item.href}>
+            <h3>{item.title}</h3>
+            <p>{excerpts[item.href] ?? item.summary}</p>
+            <Arrow diagonal />
+          </a>
         </li>
       ))}
-    </ul>
-  </section>
-  <section id="start-here" class="writing wrap" aria-labelledby="writing-title">
-    <h2 id="writing-title" class="visually-hidden">{E.writing.pageHeading}</h2>
-    <div class="writing-selections">
-      {featured && <FeaturedEssay item={featured} />}
-      <ReadingList items={selections} compact paired />
-    </div>
+    </ol>
   </section>
   <Connect newsletterOnly />
   <section class="personal" aria-labelledby="personal-title">
@@ -77,67 +92,89 @@ const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name
   </section>
 </BaseLayout>
 <style>
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 4%; align-items: center; padding-block: clamp(36px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
-.hero-identity { font-size: 15px; color: var(--ink-muted); margin: 0 0 20px; }
-h1 { margin: 0; font-size: clamp(3.25rem, 6.45vw, 5.9rem); line-height: 1; letter-spacing: -.038em; }
-h1 em { display: block; font-weight: inherit; }
-.hero-lead { font-size: clamp(1.12rem, 1.5vw, 1.35rem); margin: 22px 0 10px; line-height: 1.55; max-width: 38ch; }
-.hometown { margin: 0; min-width: 0; }
-.riverbank { position: relative; aspect-ratio: 640/340; }
-.day-character, .night-character { position: absolute; inset: 0; }
-.riverbank :global(.ink-character), .riverbank :global(.ink-stage) { width: 100%; height: 100%; }
-.riverbank :global(.ink-stage::after) { display: none; }
-.riverbank :global(.ink-pose) { width: 36%; height: auto; bottom: 0; }
-.riverbank :global(.ink-character--reader .ink-pose) { width: 40%; left: 11%; }
-.riverbank :global(.ink-toggle) { position: absolute; top: 100%; right: 0; }
-.night-character { display: none; }
-:global(html[data-appearance="night"]) .day-character { display: none; }
-:global(html[data-appearance="night"]) .night-character { display: block; }
-figcaption { border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; padding-right: 46px; min-height: 46px; color: var(--ink-muted); }
-figcaption span { font: italic 18px/1.25 var(--font-editorial); }
-.scene-switch { margin-left: auto; display: none; }
-.work { padding-bottom: clamp(38px, 5vw, 76px); scroll-margin-top: 20px; }
-.work-heading { margin: 0; font-size: clamp(2rem, 3.2vw, 2.8rem); padding: 23px 0 14px; border-top: 1.5px solid var(--ink); }
-.work-heading a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; text-decoration: none; }
-.work-heading a:hover { color: var(--blue); }
-.work-heading :global(svg) { color: var(--blue); }
-.project-list { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
-.project-list li { padding: 0 4vw 0 0; margin-top: 24px; scroll-margin-top: 24px; }
-.project-list li + li { padding: 0 0 0 4vw; border-left: 1px solid var(--rule); }
-.project-list a { gap: 8px; }
-.project-list h3 { margin: 10px 0 12px; font-size: clamp(1.75rem, 2.55vw, 2.35rem); text-wrap: pretty; }
-.project-list p { margin: 0; max-width: 51ch; font-size: 17px; line-height: 1.6; }
-.writing { padding-block: 0 56px; scroll-margin-top: 24px; }
-.personal { padding-block: 64px; background: var(--paper-inset); }
-.personal-layout { display: grid; grid-template-columns: minmax(0,400px) minmax(0,600px); gap: 80px; align-items: center; justify-content: center; }
-.personal figure { margin: 0; }
-.personal img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.personal h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 400; margin: 0 0 24px; }
-.personal p { font-size: 17px; line-height: 1.7; margin: 0 0 16px; }
-@media (max-width: 1099.98px) {
- .scene-switch { display: block; }
- .personal-layout { gap: 36px; }
-}
-@media (max-width: 767.98px) {
- .hero { grid-template-columns: minmax(0,1fr); gap: 8px; padding-block: 28px 22px; }
- .hero-identity { font-size: 14px; margin-bottom: 14px; }
- h1 { font-size: clamp(2.7rem, 13vw, 4.1rem); }
- .hero-lead { margin: 14px 0 4px; font-size: 17px; }
- .hometown { width: min(100%, 450px); margin-inline: auto; }
- figcaption span { font-size: 16px; }
- .work-heading { font-size: clamp(1.7rem, 7.7vw, 2.2rem); padding: 12px 0 8px; }
- .project-list { display: block; }
- .project-list li, .project-list li + li { border-left: 0; margin: 0; padding: 12px 0 24px; }
- .project-list li + li { border-top: 1px solid var(--rule); padding-bottom: 0; }
- .project-list h3 { margin-top: 6px; }
- .writing { padding-block: 0 40px; }
- .personal-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
- .personal { padding-block: 40px; }
- .personal img { aspect-ratio: 1.5; object-fit: cover; }
-}
-@media (max-width: 374px) {
- .hero-copy .text-link { font-size: 14px; gap: 6px; }
- figcaption { gap: 4px; }
- figcaption span { font-size: 14px; }
-}
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 5%; align-items: center; padding-block: clamp(36px, 4.5vw, 72px) clamp(32px, 4vw, 64px); }
+  h1 { margin: 0; font-size: clamp(3.25rem, 6.45vw, 5.9rem); line-height: 1; letter-spacing: -.038em; }
+  h1 em { display: block; font-weight: inherit; }
+  .hero-lead { font-size: clamp(1.12rem, 1.5vw, 1.35rem); margin: 22px 0 10px; line-height: 1.55; max-width: 40ch; }
+  #work { position: relative; }
+  .bookmark { position: absolute; top: 0; }
+  .hometown { margin: 0; min-width: 0; }
+  .riverbank { position: relative; aspect-ratio: 640/340; }
+  .view, .day-character, .night-character { position: absolute; inset: 0; }
+  .riverbank :global(.ink-character), .riverbank :global(.ink-stage) { width: 100%; height: 100%; }
+  .riverbank :global(.ink-stage::after) { display: none; }
+  .riverbank :global(.ink-pose) { width: 36%; height: auto; bottom: 0; }
+  .riverbank :global(.ink-character--reader .ink-pose) { width: 40%; left: 11%; }
+  .riverbank :global(.ink-toggle) { position: absolute; top: 100%; right: 0; }
+  .night-character { display: none; }
+  :global(html[data-appearance="night"]) .day-character { display: none; }
+  :global(html[data-appearance="night"]) .night-character { display: block; }
+
+  .desk-scene .view { bottom: 21%; overflow: hidden; border-radius: 9px; background: color-mix(in srgb, var(--paper) 70%, #d5e2e6); }
+  :global(html[data-appearance="night"]) .desk-scene .view { background: #20252c; }
+  .desk-scene .view :global(.ottawa) { height: auto; opacity: .82; }
+  .desk-scene .view :global(.sun > path) { display: none; }
+  .desk-scene .riverbank::before { content: ''; position: absolute; inset: 81% 0 auto; border-top: 1px solid var(--rule); }
+  figcaption { border-top: 1px solid var(--rule); display: flex; align-items: center; gap: 12px; padding-right: 46px; min-height: 46px; color: var(--ink-muted); }
+  .desk-scene figcaption { padding: 0; margin-top: 6px; border: none; }
+  .place { font: italic 18px/1.25 var(--font-editorial); margin-right: auto; }
+  .scene-switch { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .desk-scene[data-visible]:has([data-weather][data-paused="false"]) { --weather-state: running; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-weather] { display: none; }
+  }
+
+  .writing { padding-bottom: clamp(40px, 5vw, 72px); scroll-margin-top: 24px; }
+  .writing-title { border-top: 1.5px solid var(--ink); display: flex; align-items: center; gap: 0 20px; flex-wrap: wrap; justify-content: space-between; padding-block: 22px; }
+  .writing-title h2 { font-size: clamp(2rem, 3.2vw, 2.8rem); margin: 0; }
+  .writing-title h2 a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; text-decoration: none; }
+  .writing-title :global(.arrow) { color: var(--blue); }
+  .writing-title .text-link { font-size: var(--text-ui-s); }
+  .writing-title .short { display: none; }
+  .selections { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--rule); }
+  .selections a { display: grid; grid-template-columns: minmax(0,.86fr) minmax(0,1.15fr) auto; gap: 4%; align-items: baseline; color: var(--ink); border-top: 1px solid var(--rule); padding-block: 28px; text-decoration: none; }
+  .selections h3 { margin: 0; font-size: clamp(1.65rem, 2.35vw, 2.1rem); }
+  .selections p { margin: 0; max-width: 62ch; font-size: var(--text-body); line-height: 1.6; color: var(--ink-muted); }
+  .selections :global(.arrow) { align-self: start; color: var(--ink-muted); }
+  .selections a:is(:hover,:focus-visible) h3, .writing-title h2 a:is(:hover,:focus-visible) { color: var(--blue); }
+  .personal { padding-block: 64px; }
+  .personal-layout { display: grid; grid-template-columns: minmax(0,400px) minmax(0,600px); gap: 80px; align-items: center; justify-content: center; }
+  .personal figure { margin: 0; }
+  .personal img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  .personal h2 { font-size: clamp(2rem, 3.2vw, 2.75rem); font-weight: 400; margin: 0 0 24px; }
+  .personal p { font-size: 17px; line-height: 1.7; margin: 0 0 16px; }
+
+  @media (max-width: 1099.98px) {
+    .scene-switch { display: block; }
+    .personal-layout { gap: 36px; }
+  }
+  @media (max-width: 767.98px) {
+    .hero { grid-template-columns: minmax(0,1fr); gap: 16px; padding-block: 32px 20px; }
+    h1 { font-size: clamp(2.7rem, 13vw, 4.1rem); }
+    .hero-lead { margin: 14px 0 4px; font-size: 17px; }
+    .hometown { width: min(100%, 480px); margin-inline: auto; }
+    .desk-scene .view { left: -8px; right: -8px; }
+    .place { font-size: 16px; }
+    .writing-title { padding-block: 14px; gap: 0 10px; }
+    .writing-title h2 { font-size: clamp(1.65rem, 7.2vw, 2.2rem); }
+    .writing-title h2 a { gap: 8px; }
+    .writing-title .text-link { font-size: var(--text-meta); }
+    .selections a { grid-template-columns: minmax(0,1fr) auto; gap: 10px 16px; padding-block: 22px; }
+    .selections :global(.arrow) { grid-row: 1; grid-column: 2; }
+    .selections p { grid-column: 1/-1; font-size: var(--text-ui); }
+    .personal-layout { grid-template-columns: minmax(0,1fr); gap: 24px; }
+    .personal { padding-block: 40px; }
+    .personal img { aspect-ratio: 1.5; object-fit: cover; }
+  }
+  @media (max-width: 480px) {
+    .writing-title .long { display: none; }
+    .writing-title .short { display: inline; }
+    .writing-title h2 { font-size: clamp(1.45rem, 6.85vw, 1.85rem); }
+  }
+  @media (max-width: 374px) {
+    figcaption { gap: 4px; }
+    .place { font-size: 14px; }
+  }
 </style>
