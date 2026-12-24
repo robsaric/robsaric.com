@@ -2,7 +2,7 @@
 
 ## Field notes, 2026-12-24
 
-[You don’t have to brand everything.](../src/content/notes/you-dont-have-to-brand-everything.md) is the Digital days essay at `/writing/you-dont-have-to-brand-everything/`. Its author links the Tap Water parody to the cost of checking a growing number of choices. Sources appear alongside the claims. The historical Now strip remains retired.
+[You don’t have to brand everything (and buyers shouldn’t fall for it when we do)](../src/content/notes/you-dont-have-to-brand-everything.md) is the Digital days essay at `/writing/you-dont-have-to-brand-everything/`. The revised essay connects Tap Water, virtual restaurants and AI cover letters to a buyer’s decision about whose example to use in a software demo. Sources appear alongside the claims. The historical Now strip remains retired.
 
 ## Community and analog nights, 2026-12-24
 
