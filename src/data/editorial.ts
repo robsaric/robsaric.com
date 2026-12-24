@@ -16,6 +16,7 @@ export const EDITORIAL = {
     newsletter: 'Get essays by email',
     newsletterShort: 'By email',
     excerpts: {
+      '/writing/you-dont-have-to-brand-everything/': 'I gave my tap water a brand. It took longer to figure out what bothered me about that.',
       '/writing/i-want-my-analog-life-back/': 'I can finish an hour-long podcast in 48 minutes. I’m out for a walk. What am I in such a hurry for?',
       '/writing/what-should-a-dashboard-do/': 'I built a dashboard that clinic owners liked showing off to their friends. It didn’t do much to help them run the clinic.',
       '/writing/help-me-know-what-to-ask-next/': 'I built the software equivalent of a video store with every movie and no Staff Picks shelf.',
@@ -202,6 +203,9 @@ export const EARLIER_WRITING = [
 // Ordered editorial choices. Later choices are used only when an earlier one
 // is unavailable in this build, including when the chosen essay is a draft.
 export const NEXT_READS: Record<string, readonly { href: string; reason: string }[]> = {
+  '/writing/you-dont-have-to-brand-everything/': [
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'Why am I trying to get through a podcast faster when I’m out for a walk?' },
+  ],
   '/writing/help-me-know-what-to-ask-next/': [
     { href: '/writing/what-should-a-dashboard-do/', reason: 'Once you decide what needs attention, how do you learn whether the work helped?' },
     { href: '/archive/great-systems-need-to-create-flow/', reason: 'An earlier look at designing around the person using the system.' },

@@ -1,5 +1,9 @@
 # robsaric.com copy deck
 
+## Field notes, 2026-12-24
+
+[You don’t have to brand everything.](../src/content/notes/you-dont-have-to-brand-everything.md) is the Digital days essay at `/writing/you-dont-have-to-brand-everything/`. Its author links the Tap Water parody to the cost of checking a growing number of choices. Sources appear alongside the claims. The historical Now strip remains retired.
+
 ## Community and analog nights, 2026-12-24
 
 For this revision, the analog essay is about unhurried time and community. Its introduction is “I can reach just about anybody I know. I miss running into people I’d never think to call.” Keep the original title, October 18 date and Writing address. The essay links its sources inline. The earlier drafts described below are historical.
@@ -287,7 +291,7 @@ Section 8 added 2026-08-24 when the metric returned to the Evidence band (V5). T
 | V5 | $127,000 identified, four gaps, one clinic, one year | Evidence, /how-i-counted/ | **RESOLVED 2026-08-24.** Rob confirmed the four gaps and amounts (unbilled claims $52,000, no-shows $37,000, missed re-bookings $24,000, missing re-evaluations $14,000; the caretrics.com breakdown). Metric restored to the Evidence band with the "How I counted this →" link; the breakdown is written down in `/how-i-counted/` section 8. Cohort: one clinic, 25 providers, June 2025 through May 2026 |
 | V6 | Jane.app wording, no endorsement | hero, 02 | approved shape used |
 | V7 | Big Brothers Big Sisters, "over a decade" | About | VERIFY |
-| V9 | Now items and six seed notes | Now strip, 04 | **Closed.** The first note went live 2026-08-18 and was retired 2026-10-19; the six seed notes were retired 2026-10-22 (`docs/retired-notes/`). The Now strip renders on no page; `src/data/now.ts` keeps its two placeholders as drafts |
+| V9 | Now items and six seed notes | Now strip, 04 | **Closed.** The first note went live 2026-08-18 and was retired 2026-10-19. The six seed notes were retired 2026-10-22 (`docs/retired-notes/`). The 2026-12-24 essay appears in Writing, independently of the retired Now strip. The two placeholders in `src/data/now.ts` remain drafts. |
 | V10 | Portrait 400×400 is below the 2x target for a 400×460 slot | hero, /about/ | **RESOLVED 2026-08-19.** Source replaced with a 944×1136 portrait, and `densities={[1, 2]}` added to both `<Image>` slots. The larger source alone was not enough: Astro emitted 1x only until the densities prop was set. Now serves 400×460 + 800×920 (hero) and 320×384 + 640×768 (/about/) |
 | V11 | Togetheren description | was 02 | **Row removed from 02 2026-08-24** with the section compression; the footer's "Togetheren, selected work" link is the remaining surface. The description string is retired until Togetheren returns somewhere, and still needs verifying if it does |
 | V12 | Social URLs, repo URL for "View source", contact email | footer, contact | SET 2026-08-18 (email rob@caretrics.com, LinkedIn, GitHub, source repo). X left off until decided. |
