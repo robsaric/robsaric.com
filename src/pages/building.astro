@@ -6,7 +6,6 @@ import CompanyMark from '../components/CompanyMark.astro';
 import ClinicLedger from '../components/ClinicLedger.astro';
 import hiking from '../assets/images/rob-hiking.jpg';
 import { EDITORIAL as E } from '../data/editorial';
-import { SITE } from '../data/site';
 import { UI } from '../data/ui';
 const B = E.building;
 ---
@@ -39,7 +38,7 @@ const B = E.building;
       <aside class="podcast" aria-labelledby="show-title">
         <h3 id="show-title">{B.caretrics.showHeading}</h3>
         <div>
-          <p>{B.caretrics.show} {B.caretrics.takeaway}</p>
+          <p>{B.caretrics.show}</p>
           <a class="text-link" href={B.caretrics.guestHref}>{B.caretrics.guestLink}<Arrow diagonal /></a>
         </div>
       </aside>
@@ -70,14 +69,6 @@ const B = E.building;
         <a class="text-link" href="/contact/">{UI.nav.workWithMe}<Arrow /></a>
       </div>
     </section>
-
-    <section id="skillnav" class="experiment" aria-labelledby="skillnav-title">
-      <h2 id="skillnav-title">{B.skillnav.heading}</h2>
-      <div>
-        <p>{B.skillnav.body}</p>
-        <a class="text-link" href={B.skillnav.href}>{B.skillnav.link}<Arrow diagonal /></a>
-      </div>
-    </section>
   </div>
 
   <section id="why" class="why wrap" aria-labelledby="why-title">
@@ -87,12 +78,6 @@ const B = E.building;
       <a class="text-link" href="/archive/enjoy-the-little-things/">{B.storyLink}<Arrow /></a>
     </div>
     <figure><Image src={hiking} alt={E.about.hikingAlt} width={350} height={380} widths={[350, 700]} sizes="(max-width: 767px) calc(100vw - 48px), 28vw" loading="lazy" fit="cover" /></figure>
-  </section>
-
-  <section class="invitation wrap" aria-labelledby="invitation-title">
-    <h2 id="invitation-title">{B.closingHeading}</h2>
-    <p>{B.closingBody}</p>
-    <div class="invitation-actions"><a class="action" href={SITE.links.linkedin}>{E.connect.follow}<Arrow diagonal /></a><a class="text-link" href="/contact/#write">{B.contactLink}<Arrow /></a></div>
   </section>
 </BaseLayout>
 
@@ -106,7 +91,7 @@ const B = E.building;
   h2, h3 { margin: 0 0 20px; font-size: clamp(2rem, 3.25vw, 3rem); line-height: 1.12; text-wrap: balance; }
   p { max-width: 65ch; margin: 0 0 18px; font-size: clamp(1.0625rem, 1.37vw, 1.1875rem); line-height: 1.65; }
   p:last-of-type { margin-bottom: 6px; }
-  #projects, #caretrics, #togetheren, #crxo, #skillnav, #why { scroll-margin-top: 24px; }
+  #projects, #caretrics, #togetheren, #crxo, #why { scroll-margin-top: 24px; }
   .project { padding-block: clamp(30px, 3.4vw, 52px); border-top: 1.5px solid var(--ink); }
   .story h2 { margin-bottom: 16px; }
   .story h3 { max-width: 25ch; }
@@ -117,26 +102,22 @@ const B = E.building;
   dd { font-size: var(--text-body); line-height: 1.6; margin: 6px 0 20px; }
   dd:last-child { margin-bottom: 6px; }
   .report a { font-size: var(--text-ui-s); }
-  .podcast, .experiment { display: grid; grid-template-columns: .8fr 1.5fr; gap: 6%; border-top: 1px solid var(--rule); }
+  .podcast { display: grid; grid-template-columns: .8fr 1.5fr; gap: 6%; border-top: 1px solid var(--rule); }
   .podcast, .togetheren { padding-top: 28px; margin-top: 38px; }
-  .podcast h3, .experiment h2 { font-size: clamp(1.7rem, 2.4vw, 2.15rem); }
-  .podcast h3 { font-style: italic; }
-  .podcast p, .experiment p, .togetheren p { font-size: var(--text-body); max-width: 72ch; }
+  .podcast h3 { font-size: clamp(1.7rem, 2.4vw, 2.15rem); font-style: italic; }
+  .podcast p, .togetheren p { font-size: var(--text-body); max-width: 64ch; }
   .togetheren { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid var(--rule); }
   .togetheren a { flex-shrink: 0; }
-  .experiment { padding-block: 40px; }
   .why { display: grid; grid-template-columns: minmax(0,720px) minmax(200px,350px); gap: 6%; align-items: center; padding-block: 64px; border-top: 1px solid var(--rule); }
   .why figure { margin: 0; }
   .why img { display: block; width: 100%; height: auto; }
-  .invitation { padding-block: 48px 64px; border-top: 1px solid var(--rule); }
-  .invitation-actions { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; margin-top: 24px; }
   @media (max-width: 1050px) {
     .split { column-gap: 5%; grid-template-columns: repeat(2,minmax(0,1fr)); }
     .intro-links { column-gap: 15px; }
     .story h3 { font-size: 1.92rem; }
   }
   @media (max-width: 767.98px) {
-    .split, .podcast, .togetheren, .experiment, .why { display: block; }
+    .split, .podcast, .togetheren, .why { display: block; }
     .building-intro { padding-block: 32px 18px; }
     h1 { font-size: clamp(2.35rem, 10.8vw, 3.5rem); margin-bottom: 16px; }
     .lead { font-size: 1.45rem; }
@@ -145,8 +126,8 @@ const B = E.building;
     .story h2 { margin-bottom: 12px; }
     .evidence { margin: 20px calc(-1 * var(--gutter-mobile)) 0; padding: 24px var(--gutter-mobile) 14px; }
     .podcast, .togetheren { margin-top: 0; border: 0; }
-    .podcast h3, .experiment h2 { margin-bottom: 12px; }
-    .why, .experiment, .invitation { padding-block: 32px; }
+    .podcast h3 { margin-bottom: 12px; }
+    .why { padding-block: 32px; }
     .why figure { margin-top: 22px; }
     .why img { aspect-ratio: 1.5; object-fit: cover; }
     .text-link { font-size: var(--text-ui-s); }

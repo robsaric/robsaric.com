@@ -1,5 +1,11 @@
 # robsaric.com copy deck
 
+## Community and analog nights, 2026-12-24
+
+For this revision, the analog essay is about unhurried time and community. Its introduction is “I can reach just about anybody I know. I miss running into people I’d never think to call.” Keep the original title, October 18 date and Writing address. The essay links its sources inline. The earlier drafts described below are historical.
+
+Building focuses on Caretrics and CRXO. ClinicOperations invites owners to share one change they made. Togetheren remains the way to work with Rob and Raj.
+
 ## Local interview revision, 2026-10-22
 
 The current homepage opening is still "Work is hard enough. The tools should help." Current personal-site copy lives in `src/data/editorial.ts`; the historical clinic-first hero below is not the active positioning. The October 22 visual preview does not replace the opening or its writing-first call to action.
