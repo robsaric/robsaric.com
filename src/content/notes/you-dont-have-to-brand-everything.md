@@ -35,7 +35,7 @@ From the buyer’s side, it gets harder to learn from a bad experience. Say the 
 
 That’s the part of digital abundance I think we count wrong. Platforms can keep adding names to the menu long after a neighbourhood runs out of kitchens. If I get tired of scrolling before I reach the independent restaurant next door, the quality of their breakfast never enters into my decision.
 
-## What happens when polish stops predicting capability
+## Who has time to read it all?
 
 “Garbage in, garbage out” leaves out whose inbox the garbage lands in. With AI, I can put very little thought into a pitch and send you something polished enough that you have to spend real time checking it. I can send another one before you finish checking the first.
 
@@ -48,6 +48,14 @@ Across the platform, though, the correlation between how closely a letter matche
 Sometimes the person doing the checking simply runs out of hours. In February 2023, [*Clarkesworld* editor Neil Clarke told NPR](https://www.vpm.org/npr-news/2023-02-23/sci-fi-magazine-stops-submissions-after-flood-of-ai-generated-stories/) that in the first 20 days of the month his science fiction magazine had received 700 submissions he considered legitimate and 500 he considered machine-written. He temporarily closed submissions to give his editors time to work through the pile.
 
 Think about the next writer in line. While that form stayed closed, it made no difference how good their story was. They were in much the same position as the restaurant next door.
+
+## What happens when good enough and exceptional can afford the same packaging?
+
+In [his 2027 prediction for Nieman Lab](https://www.niemanlab.org/2026/12/the-mushy-middle-wont-survive-the-ai-era/), David Skok sees publishers in the middle getting squeezed between cheap AI summaries and original reporting readers will pay for because they can’t get it anywhere else.
+
+I picture two newsletters landing in my inbox at breakfast. One paid a reporter to sit through a city council meeting until midnight. The other used AI to summarize her story.
+
+I’d happily read the summary. I’d pay for the first newsletter because both of them need her at the next meeting.
 
 ## How to buy software when demos are cheap to stage
 
