@@ -13,7 +13,7 @@ const newsletterEndpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT?.trim();
       <div class="connect-actions"><a class="action" href={SITE.links.linkedin} target="_blank" rel="noopener">{E.connect.follow}<Arrow diagonal /></a><a class="text-link" href="/contact/">{E.connect.email}<Arrow /></a></div>
     </section>}
     {newsletterEndpoint && <div class="newsletter-column">
-      <Newsletter id={newsletterOnly ? 'home-newsletter' : 'connect-newsletter'} prominent={newsletterOnly} headingLevel={newsletterOnly ? 2 : 3} showSample={newsletterOnly} split={newsletterOnly} />
+      <Newsletter id={newsletterOnly ? 'home-newsletter' : 'connect-newsletter'} prominent={newsletterOnly} headingLevel={newsletterOnly ? 2 : 3} showSample={newsletterOnly} showLinkedIn={newsletterOnly} split={newsletterOnly} />
     </div>}
   </div>
 </div>}

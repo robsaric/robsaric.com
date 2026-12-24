@@ -11,10 +11,10 @@ export const COLLECTION = /** @type {const} */ ({
   bring: 'Bring',
   sample: 'Illustrative output',
   entries: [
-    { kind: 'interview', slug: 'interview-draft-edit', job: 'Talk through a rough idea and turn your own words into a draft.' },
-    { kind: 'dashboard', slug: 'dashboard-test', job: 'Take a weekly report and see whether it helps anyone decide what to do next.' },
-    { kind: 'mapping', slug: 'value-stream-mapping', job: 'Follow one job from start to finish to find where it gets held up.' },
-    { kind: 'crm', slug: 'crm-by-conversation', job: 'Turn meeting notes into updates you can review before saving them in Attio.' },
+    { kind: 'interview', slug: 'interview-draft-edit', job: 'You can explain the idea over coffee. Talk it through and turn your own words into a first draft.' },
+    { kind: 'dashboard', slug: 'dashboard-test', job: 'Everyone reads the Monday report. Take one decision and see whether the report helps you make it.' },
+    { kind: 'mapping', slug: 'value-stream-mapping', job: 'Why does a ten-minute job take a week? Follow one request from start to finish to see where it waits.' },
+    { kind: 'crm', slug: 'crm-by-conversation', job: 'The next step is still in your meeting notes. Review the changes before saving them to Attio.' },
   ],
   interview: {
     label: 'A draft you can question',

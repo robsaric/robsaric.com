@@ -21,7 +21,7 @@ const excerpts: Readonly<Record<string, string>> = E.hero.excerpts;
 const writing = await getRecentWriting();
 const lead = writing.find(item => item.href === E.writing.analogHref);
 const selections = (lead ? [lead, ...writing.filter(item => item !== lead)] : writing).slice(0, 3);
-const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, url: SITE.url, jobTitle: SITE.author.jobTitle, sameAs: [SITE.links.linkedin, SITE.links.github] };
+const personJsonLd = { '@context': 'https://schema.org', '@type': 'Person', '@id': SITE.author.id, name: SITE.name, url: SITE.url, jobTitle: SITE.author.jobTitle, sameAs: [SITE.links.linkedin, SITE.links.github] };
 ---
 <BaseLayout jsonLd={personJsonLd} theme="warm">
   <section class="hero wrap">

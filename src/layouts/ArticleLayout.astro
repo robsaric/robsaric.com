@@ -11,12 +11,12 @@ import { getNextRead } from '../lib/editorial';
 import portrait from '../assets/images/rob-portrait.jpg';
 import '../styles/prose.css';
 interface Props {
-  title: string; description: string; eyebrow: string;
+  title: string; description: string; eyebrow: string; summary?: string;
   date: Date; publishedTime: Date; modifiedTime?: Date; notice?: string;
   showByline?: boolean; backHref: string; backLabel: string;
   jsonLd: Record<string, unknown>; ogImage?: string; ogImageAlt?: string;
 }
-const { title, description, date, publishedTime, modifiedTime, notice, showByline = false, backHref, backLabel, jsonLd, ogImage, ogImageAlt } = Astro.props;
+const { title, summary, description, date, publishedTime, modifiedTime, notice, showByline = false, backHref, backLabel, jsonLd, ogImage, ogImageAlt } = Astro.props;
 const dateFormat = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const nextRead = await getNextRead(Astro.url.pathname);
 const newsletterEndpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT?.trim();
@@ -26,6 +26,7 @@ const newsletterEndpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT?.trim();
     <article>
       <header class="article-header">
         <h1>{title}</h1>
+        {summary && <p class="article-summary">{summary}</p>}
         <div class="article-meta"><time datetime={date.toISOString()}>{dateFormat.format(date)}</time>{modifiedTime && <time datetime={modifiedTime.toISOString()}>{UI.article.updated(dateFormat.format(modifiedTime))}</time>}{showByline && <a href="/about/">{SITE.name}</a>}{newsletterEndpoint && <a href="#article-newsletter-title">{E.article.subscribe}</a>}</div>
         {notice && <p class="article-notice">{notice}</p>}
       </header>
@@ -47,6 +48,9 @@ const newsletterEndpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT?.trim();
 .article-shell { padding-block: 72px 80px; }
 .article-header { max-width: 1040px; margin-inline: auto; margin-bottom: 56px; }
 h1 { font-size: clamp(2.75rem, 5.2vw, 4.75rem); line-height: 1.1; margin: 0 0 28px; }
+.article-header:has(.article-summary) { margin-bottom: clamp(24px, 3vw, 40px); }
+h1:has(+ .article-summary) { margin-bottom: 16px; text-wrap: balance; }
+.article-summary { margin: 0 0 16px; max-width: 58ch; font-size: clamp(1.125rem, 1.8vw, 1.5rem); line-height: 1.45; text-wrap: pretty; }
 .article-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; color: var(--ink-muted); align-items: center; font-variant-numeric: tabular-nums; }
 .article-meta a { min-height: 44px; display: inline-flex; align-items: center; }
 .article-notice { margin: 24px 0 0; font-size: 16px; line-height: 1.65; color: var(--ink-muted); padding-top: 20px; border-top: 1px solid var(--rule); max-width: 70ch; }

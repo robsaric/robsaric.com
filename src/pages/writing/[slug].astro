@@ -56,6 +56,7 @@ const jsonLd = {
   image: new URL(`${ogImage}?v=${SOCIAL_IMAGE_VERSION}`, Astro.site ?? SITE.url).href,
   author: {
     '@type': 'Person',
+    '@id': SITE.author.id,
     name: SITE.author.name,
     url: new URL('/about/', SITE.url).href,
   },
@@ -64,6 +65,7 @@ const jsonLd = {
 
 <ArticleLayout
   title={entry.data.title}
+  summary={entry.data.summary}
   description={description}
   ogImage={ogImage}
   ogImageAlt={UI.meta.noteOgImageAlt(entry.data.type, entry.data.title)}

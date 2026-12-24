@@ -9,10 +9,11 @@ export const SITE = {
   name: 'Rob Saric',
   title: `Rob Saric · ${OG_SITE_CARD.heading}`,
   description:
-    'Rob Saric writes about using AI to run a small business and making time for family, friends and life away from a screen. Read his essays and get the newsletter.',
+    'Rob Saric writes about building software for small teams, using AI at work and making time for family and community in Ottawa.',
   url: 'https://robsaric.com',
   locale: 'en',
   author: {
+    id: 'https://robsaric.com/#rob-saric',
     name: 'Rob Saric',
     jobTitle: 'Founder and builder',
     location: 'Ottawa',
