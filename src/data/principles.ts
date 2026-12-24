@@ -27,9 +27,9 @@ export const PRINCIPLES: Principle[] = [
   {
     line: 'The people doing the work get a say.',
     body: 'A workaround is worth paying attention to. The spreadsheet beside the expensive software may tell you more about what a team needs than the software’s feature list.',
-    choice: 'I want to understand why it exists before I try to replace it. Sometimes the useful change is a clearer handoff or fewer steps. Sometimes there is no reason to build anything.',
-    href: '/writing/what-should-a-dashboard-do/',
-    link: 'What happens after the dashboard',
+    choice: 'I’d ask the person who keeps that spreadsheet to show me the last decision they made with it. Can they make the same call from the dashboard? If they can’t, I’d keep the spreadsheet.',
+    href: '/toolbox/dashboard-test/',
+    link: 'Try the Dashboard Test',
   },
   {
     line: 'Using AI shouldn’t mean giving up control.',

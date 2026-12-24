@@ -57,6 +57,7 @@ const jsonLd = {
   image: new URL(`${socialImagePath(new URL(pageUrl).pathname)}?v=${SOCIAL_IMAGE_VERSION}`, Astro.site ?? SITE.url).href,
   author: {
     '@type': 'Person',
+    '@id': SITE.author.id,
     name: SITE.author.name,
     url: SITE.url,
   },
