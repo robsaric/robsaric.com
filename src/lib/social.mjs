@@ -15,6 +15,6 @@ export function socialImagePath(pathname) {
 
 /**
  * New URLs let crawlers see a replaced card family instead of a cached one.
- * The Contact card changed on December 21.
+ * The Tap Water essay received a new title and card on December 24.
  */
-export const SOCIAL_IMAGE_VERSION = 'editorial-20261221';
+export const SOCIAL_IMAGE_VERSION = 'editorial-20261224';
