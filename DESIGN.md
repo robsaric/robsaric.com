@@ -170,7 +170,7 @@ components:
   text-link:
     textColor: "{colors.blue}"
   navigation:
-    backgroundColor: "{colors.home-paper}"
+    backgroundColor: "{colors.paper-inset}"
     textColor: "{colors.home-ink}"
     height: 88px
   reading-entry:
@@ -199,7 +199,7 @@ components:
     typography: "{typography.home-display}"
     padding: 48px clamp(32px, 5vw, 80px) 56px
   home-navigation:
-    backgroundColor: "{colors.home-paper}"
+    backgroundColor: "{colors.paper-inset}"
     textColor: "{colors.home-ink}"
     height: 88px
   home-identity:
@@ -314,7 +314,7 @@ Warm paper is the current page baseline. The original cool primitives remain as 
 - **Sketch Yellow, yellow:** selection, dark-surface focus, article/process accents, the small runner start mark, and the pencil stroke under “Analog nights.” in the homepage newsletter heading.
 
 ### Neutral
-- **Warm Paper, home-paper:** current pages and navigation throughout the site, including the quiet footer.
+- **Warm Paper, home-paper:** the page and footer. The header and open mobile menu use paper-inset in both appearances, with a thin rule beneath the navigation.
 - **Warm Wash, home-sky:** retained supporting sections, including the Building standard and standalone Connect invitation.
 - **Charcoal, home-ink:** shared near-black headings, reading text, and text actions.
 - **Warm Quiet Ink, home-ink-muted:** normal warm-theme summaries, metadata, and field borders.

@@ -54,7 +54,7 @@ const current = (href: string) => Astro.url.pathname.startsWith(href);
   });
 </script>
 <style>
-.site-nav { position: relative; z-index: 20; border-bottom: 1px solid var(--rule); background: var(--paper); }
+.site-nav { position: relative; z-index: 20; border-bottom: 1px solid var(--rule); background: var(--paper-inset); }
 .site-nav__inner { max-width: var(--max-page); margin: auto; padding: 0 var(--gutter-desktop); height: var(--nav-h-desktop); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .desktop-nav { display: flex; align-items: center; gap: 24px; }
 nav a { min-height: 44px; display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
@@ -74,7 +74,7 @@ nav .nav-contact { padding-left: 30px; border-left: 1px solid var(--rule); color
   .menu-stroke--two { transform: translateY(4px); }
   .mobile-menu[open] .menu-stroke--one { transform: rotate(45deg); }
   .mobile-menu[open] .menu-stroke--two { transform: rotate(-45deg); }
-  .mobile-menu nav { position: absolute; top: 100%; left: 0; right: 0; padding: 12px 24px 20px; max-height: calc(100dvh - var(--nav-h-mobile)); overflow-y: auto; border-bottom: 1px solid var(--rule); background: var(--paper); box-shadow: var(--shadow-nav); }
+  .mobile-menu nav { position: absolute; top: 100%; left: 0; right: 0; padding: 12px 24px 20px; max-height: calc(100dvh - var(--nav-h-mobile)); overflow-y: auto; border-bottom: 1px solid var(--rule); background: var(--paper-inset); box-shadow: var(--shadow-nav); }
   .mobile-menu__primary { display: grid; }
   .mobile-menu__primary a { padding: 10px 0; min-height: 56px; border-bottom: 1px solid var(--rule); font: 400 32px/1.2 var(--font-editorial); letter-spacing: -.02em; }
   .mobile-menu__primary a:last-child { border-bottom: 0; }
