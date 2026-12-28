@@ -1,72 +1,61 @@
 ---
-title: "You don’t have to brand everything (and buyers shouldn’t fall for it when we do)"
-summary: "When AI and digital storefronts make polish nearly free, packaging stops telling you who can actually do the work."
-description: "From breakfast burritos to AI cover letters, a polished pitch can hide what you’re buying. Bring your own messy example to your next software demo."
+title: "My tap water has brand guidelines."
+summary: "I still can’t sell you a can. Keep that in mind the next time somebody shows you a beautiful software demo."
+description: "Rob Saric built a brand for tap water with AI. Here’s the question he’d ask before a software demo and the part of the job he’d insist on trying himself."
 type: "Field note"
 date: 2026-12-24
+updated: 2026-12-28
 tags: ["Founder notes", "AI and trust"]
 stage: -1
 draft: false
 ---
 
+If you’re buying software from me, you should get to pick the example we use in the demo. Left to my own devices, I’ll show you a job I already know we handle well.
+
 Someone on LinkedIn wrote, “I promise you, you don’t have to brand everything.”
 
 I could have just hit Like. Instead, I bought a domain, used AI to build [a website for Tap Water™](https://youdonthavetobrandeverything.com/) and replied, “Are you sure?”
 
-He laughed and sent my own tagline back to me.
+He laughed and sent my own tagline back to me. “Single Origin. My sink.”
 
-> “Single Origin. My sink.” Brilliant :)
+I had a website, a tagline and a set of brand guidelines. You could read all about the water. If you wanted to try some, you’d have to come over.
 
-I can show you the brand guidelines for my tap water. I still can’t sell you a can.
+It’s getting cheaper for me to look like I know what I’m doing. How much of your time is it going to take to find out if I do?
 
-That’s the business problem behind the joke. Looking like an established company has become very cheap. The hard work shifts to the person trying to figure out who’s actually any good.
+## Twelve brands. One kitchen.
 
-## Why twelve signs over one kitchen shrink your real choices
+One thing I like about a franchise is that I can be halfway across Canada, see a familiar sign off the highway and have a pretty good idea what the fries are going to taste like. One sign, lots of kitchens.
 
-In Neal Stephenson’s *Snow Crash*, even countries run like franchises. You can see why customers accept that bargain. You drive across Canada, spot a familiar sign off the highway and have a good idea what the fries are going to taste like. One sign, a lot of kitchens.
+Delivery apps figured out how to do it the other way around.
 
-Delivery apps flipped that ratio upside down.
+In March 2023, [*Restaurant Business* reported on a Colorado sports bar](https://www.restaurantbusinessonline.com/technology/uber-eats-works-prune-improve-its-virtual-brand-selection) selling the same breakfast burritos on Uber Eats under 12 different brands.
 
-In March 2023, [*Restaurant Business* reported on a Colorado sports bar](https://www.restaurantbusinessonline.com/technology/uber-eats-works-prune-improve-its-virtual-brand-selection) selling the same breakfast burritos on Uber Eats under 12 different virtual brands. Twelve signs. One kitchen.
+Say I order a burrito on Saturday and it’s lousy. Next weekend I scroll right past that restaurant and give somebody else a shot. What are the chances I’ve just ordered breakfast off the same grill?
 
-From the owner’s side, the math makes sense. Launching [a second storefront in an app](https://help.uber.com/merchants-and-restaurants/article/node-title?nodeId=15dac416-35d3-47a0-940b-2e465a404ac9) costs far less than signing another lease.
+I can see why the owner would try another name before signing another lease. I’d hate to be the guy next door making a terrific burrito, hoping you’ll scroll past all twelve.
 
-From the buyer’s side, it gets harder to learn from a bad experience. Say the burrito is bad. Next weekend I open the app, scroll past the place I ordered from and pick a different name to give somebody else a shot. Before I pay for breakfast twice, I want to know it isn’t coming off the same grill.
+## Who gets a look?
 
-That’s the part of digital abundance I think we count wrong. Platforms can keep adding names to the menu long after a neighbourhood runs out of kitchens. If I get tired of scrolling before I reach the independent restaurant next door, the quality of their breakfast never enters into my decision.
+AI gives me much the same advantage in your inbox. I can send you a second polished pitch before you’ve finished checking the first one.
 
-## Who has time to read it all?
+[Researchers Jingyi Cui, Gabriel Dias and Justin Ye](https://arxiv.org/abs/2509.25054) studied an online job marketplace that added an AI cover letter tool. Applicants who got access to it got more callbacks.
 
-“Garbage in, garbage out” leaves out whose inbox the garbage lands in. With AI, I can put very little thought into a pitch and send you something polished enough that you have to spend real time checking it. I can send another one before you finish checking the first.
+Across the marketplace, though, the link between how closely a letter matched the job posting and whether the applicant got a callback weakened. The researchers measured a 51% drop in that correlation. Employers put more weight on past work.
 
-I’d hate to miss a good developer just because another candidate wrote a smoother cover letter. Helping people explain their work clearly is useful. The trouble starts when I keep using the letter to decide who gets an interview.
-
-In [*Signaling in the Age of AI: Evidence from Cover Letters*](https://arxiv.org/abs/2509.25054), researchers Jingyi Cui, Gabriel Dias and Justin Ye studied what happened when an online job marketplace introduced an AI cover letter tool. Applicants who got access to the tool received more callbacks.
-
-Across the platform, though, the correlation between how closely a letter matched the job posting and whether the applicant got a callback fell by 51%. Employers put more weight on the work applicants had already done.
-
-Sometimes the person doing the checking simply runs out of hours. In February 2023, [*Clarkesworld* editor Neil Clarke told NPR](https://www.vpm.org/npr-news/2023-02-23/sci-fi-magazine-stops-submissions-after-flood-of-ai-generated-stories/) that in the first 20 days of the month his science fiction magazine had received 700 submissions he considered legitimate and 500 he considered machine-written. He temporarily closed submissions to give his editors time to work through the pile.
-
-Think about the next writer in line. While that form stayed closed, it made no difference how good their story was. They were in much the same position as the restaurant next door.
-
-## What happens when good enough and exceptional can afford the same packaging?
-
-In [his 2027 prediction for Nieman Lab](https://www.niemanlab.org/2026/12/the-mushy-middle-wont-survive-the-ai-era/), David Skok sees publishers in the middle getting squeezed between cheap AI summaries and original reporting readers will pay for because they can’t get it anywhere else.
-
-I picture two newsletters landing in my inbox at breakfast. One paid a reporter to sit through a city council meeting until midnight. The other used AI to summarize her story.
+[David Skok’s forecast for journalism](https://www.niemanlab.org/2026/12/the-mushy-middle-wont-survive-the-ai-era/) got me thinking about two newsletters landing in my inbox over breakfast. One paid a reporter to sit through a city council meeting until midnight. The other used AI to summarize her story.
 
 I’d happily read the summary. I’d pay for the first newsletter because both of them need her at the next meeting.
 
-## How to buy software when demos are cheap to stage
+## Can we use my example?
 
-I build software for small teams, so I sit on the seller’s side of this problem too.
+I build software for small teams. I know which parts of a job will look good in a demo. You know which parts kept someone at work late on Tuesday.
 
-I can put together a polished landing page and script a demo that steers around every rough edge. If you let me pick the example on a sales call, I’ll show you the work I already know my software handles well.
+Say you run a clinic. The insurer paid part of a claim. The person who called to ask about the rest is away today. Somebody else has to pick it up.
 
-You’ll learn a lot more if you choose the example yourself.
+At that point I’d ask whoever’s giving the demo to hand me the mouse.
 
-Before you book your next software demo, think of a real job your team finished that went sideways. Recreate it with made-up names and details so you can leave private information out. You already know where the process got messy and what somebody on your team had to do to straighten it out.
+Can I figure out who said what and when to call back? How much of that answer is still on a sticky note on somebody else’s desk?
 
-Send one question ahead of the call. “Can we use my example?”
+Before your next demo, ask your team for a job that took far too long to sort out. Recreate the tricky part with made-up details so you can leave customer information out of it. Send it to the seller with one question.
 
-I can put [brand guidelines on tap water](https://youdonthavetobrandeverything.com/). Watch what happens when my software reaches the complicated part of your actual Tuesday.
+> Can we start here?

@@ -16,8 +16,8 @@ export const EDITORIAL = {
     newsletter: 'Get essays by email',
     newsletterShort: 'By email',
     excerpts: {
-      '/writing/you-dont-have-to-brand-everything/': 'I can show you the brand guidelines for my tap water. I still can’t sell you a can.',
-      '/writing/i-want-my-analog-life-back/': 'I can finish an hour-long podcast in 48 minutes. I’m out for a walk. What am I in such a hurry for?',
+      '/writing/you-dont-have-to-brand-everything/': 'I still can’t sell you a can. If I’m selling you software, you should get to pick the demo.',
+      '/writing/i-want-my-analog-life-back/': 'At 1.25× speed, I can finish an hour-long podcast in 48 minutes. I’m out for a walk. What am I in such a hurry for?',
       '/writing/what-should-a-dashboard-do/': 'I built a dashboard that clinic owners liked showing off to their friends. It didn’t do much to help them run the clinic.',
       '/writing/help-me-know-what-to-ask-next/': 'I built the software equivalent of a video store with every movie and no Staff Picks shelf.',
     },

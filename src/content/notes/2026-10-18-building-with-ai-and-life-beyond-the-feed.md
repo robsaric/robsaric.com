@@ -1,10 +1,10 @@
 ---
 title: "I want my analog life back."
-summary: "I can reach just about anybody I know. I miss running into people I’d never think to call."
-description: "Rob Saric on the neighbours we get to know by accident, the friendships we make online and what he means by an analog night."
+summary: "If the software I build saves you an hour, I’d like you to have a say in where that hour goes."
+description: "Rob Saric on counting the time a team spends checking AI’s work and keeping some of the time it saves for an evening away from the screen."
 type: "Field note"
 date: 2026-10-18
-updated: 2026-12-24
+updated: 2026-12-28
 tags: ["Founder notes"]
 stage: -1
 draft: false
@@ -14,60 +14,54 @@ At 1.25× speed, I can get through an hour-long podcast in 48 minutes.
 
 I’m out for a walk. What am I in such a hurry for?
 
-I build software for a living. I spend a good part of my day figuring out how to save people time. Apparently I’ve decided my walks could be a little more efficient, too.
+If I start another episode, all I’ve done is squeeze a little more into the same walk. I do the same thing at work with AI. I can finish a proposal faster, start another one and get home at exactly the same time.
 
-After dinner, I’d like to be a little harder to reach and a whole lot easier to interrupt.
+Who gets those twelve minutes?
 
-One thing I miss about the ’90s is how much time we spent together without having anything in particular to talk about.
+## Who checks the email?
 
-When I was growing up in Windsor, my dad worked midnights. He’d get home from work and make breakfast for the two of us before I went to school.
+Say I finish a call and ask AI to write the follow-up. My notes say “Quote Friday?” The email says, “I’ll have the quote to you by Friday.”
 
-I think about those mornings now that I’m a dad. Ask someone, “Anything you want to talk about?” and they can say no in a second. Sit down and eat together often enough and you’ll find out all kinds of things you never would have thought to ask.
+Was I supposed to send it, or was the customer getting a quote from somebody else and calling me back?
 
-## Who do you see without making plans?
+I was on the call. I can probably clear that up in a few seconds. If I hand the draft to someone else on my team, they have to come looking for me. I can write a lot of emails that way and feel pretty good about how much time I’m saving.
 
-Think about the parent you sit beside at the rink all winter. The season ends and it occurs to you that you don’t have their phone number. How do you keep in touch with somebody you’ve never had to call?
+[Cory Doctorow has a name for this arrangement](https://pluralistic.net/2025/12/05/pop-that-bubble/). A “reverse centaur” is what you get when you buy a machine to help a person do a job and wind up giving the person a job helping the machine.
 
-I think a lot of what we call community comes from having a reason to keep showing up.
+In its [2026 workplace report](https://www.activtrak.com/resources/state-of-the-workplace/), ActivTrak compared how 10,584 people spent their time in the 180 days before and after they started using AI. Time spent on email more than doubled. So did time spent on chat and messaging.
 
-Sometimes that was a matter of survival. Our ancestors [shared food and helped raise each other’s children](https://humanorigins.si.edu/human-characteristics/social-life). Closer to home, [Ontario farm families](https://www.heirs.ca/agriculture) held what they called working bees. When one family couldn’t get all their grain threshed in time, neighbours pitched in and shared a meal.
+The report also found that daily focus time fell 9% among AI users and barely changed among people who didn’t use AI. That comparison alone can’t tell us what caused the drop.
 
-The internet lets you find your people through a shared interest. You could be the only person in town who loves a particular board game and find a group to play it with tonight.
+I keep thinking about the people in [UC Berkeley’s eight-month study at a U.S. tech company](https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-work-intensification-study/) who started sending prompts over lunch. It only takes a second to get something going while you eat. When do you read what it came back with?
 
-What caught my attention in [Pew’s survey of American adults](https://www.pewresearch.org/internet/2026/10/14/online-community-and-connection-in-america/) was what else brought people together online. The two most common subjects were hobbies and where you live.
+## What I’d keep on paper
 
-We’re still looking for our neighbours.
+I used to take notes on an iPad. I went back to paper. I can jot down a line and keep listening to the person across from me. When I look down again, the only thing asking for my attention is the line I wrote.
 
-## Sometimes the game is where you meet
+Before I ask AI to help with a proposal, I want to be able to write down what I think we should do and why. For that follow-up email, I’d settle for writing down who’s sending the quote.
 
-During the COVID lockdowns, [two brothers in Canada](https://www.ualberta.ca/en/newtrail/research/a-common-quest.html) propped their phones up beside their computers so they could see each other while they played *Path of Exile*. They’d grown up playing games like it together.
+If you run a small team, pick one job you bought an AI tool to help with. Sit down with the person who finishes it. How long did the job take before? Add up the time everyone spends on it now, including the calls to clear things up and the work of checking and fixing the draft.
 
-I can understand that. How long does a phone call last when you’ve both been home all week and neither of you has much news? Give us something to play and we can hang out all evening.
+If you’re still ahead, give the person who does the work a say in what happens next.
 
-In [a 2024 Pew survey of U.S. teens](https://www.pewresearch.org/internet/2024/05/09/teens-and-video-games-today/), 47% of those who played video games said they’d made a friend online through gaming. And 41% said playing had hurt their sleep.
-
-Can you have a healthy friendship with someone you’ve only met online? I think so. If you logged on and said, “I’ve had a lousy day. Can we just talk?” who would stick around? And if you wanted to call it a night, would you feel free to go?
-
-What bothers me is how often I reach for my phone when there’s nobody in particular I want to talk to.
+> If this gives you half an hour back, what would you like to do with it?
 
 ## What’s an analog night?
 
-It’s an evening when I let myself be out of touch for a while. Sometimes that means a board game at the kitchen table. Sometimes it means a long walk by myself, without a podcast.
+I’d take my half hour after dinner. An analog night is an evening when I let myself be out of touch for a while. I’d like to be a little harder to reach and a whole lot easier to interrupt.
 
-Silence takes practice. When I think of something I should look up, I try to keep walking. It can wait until I get home. I want to be able to say “I’m bored” and be perfectly fine with that.
+It’s why a QR code in a children’s book bothers me. I’ve got the book open, I’m sitting with my kids and somebody’s gone to the trouble of giving me a reason to pick up my phone.
 
-In [six experiments with university students](https://pubmed.ncbi.nlm.nih.gov/35901414/), researchers asked people how much they’d enjoy sitting quietly with their thoughts. The students consistently enjoyed it more than they expected.
+It never occurs to me to read the story at 1.25× speed.
 
-There’s another reason I want to leave the earbuds at home. If I walked past you with them in, would you stop me to chat?
+When I was growing up in Windsor, my dad worked midnights. He’d come home and make breakfast for the two of us before school. I think about those mornings when I hear somebody talk about saving half an hour at work. Sometimes the person who gets the most out of that half hour is sitting across the table from you.
 
-Here in Ottawa, [Stewart Dewar noticed his neighbours](https://kitchissippi.com/meet-the-ice-master/) out at night working on the ice at Dovercourt. His boys skated there. He started helping once a week. By the time a local reporter caught up with him, his boys were in their twenties and he was coordinating the volunteers.
+That’s what I miss about the ’90s. We spent a lot of time together without having anything in particular to talk about.
 
-That’s the part of my analog life I want back. I want to be around often enough to notice when somebody could use a hand. I want them to know they can ask me.
+Some nights I just want a long walk. No podcast. If I think of something I should look up, I try to keep walking. Silence takes practice. I’d like to be bored for a bit and be perfectly fine with it.
 
-Let’s give each other a reason to put our phones down. Pick an evening this week and send somebody a message like this one.
+And if I walk past your house with my earbuds in, how likely are you to stop me for a chat?
 
-> I’m going for a walk after dinner. I’ll be passing your place around seven. Want to come?
+Try it one evening this week. Leave the earbuds at home. Ask a neighbour if they feel like coming along.
 
-Go even if they can’t make it. Leave the earbuds at home and take the same route next week.
-
-And if you stop to talk to somebody and get home twelve minutes late, I’d say you spent those twelve minutes pretty well.
+If you stop to talk to somebody and get home twelve minutes late, I’d say you spent those twelve minutes pretty well.

@@ -1,5 +1,11 @@
 # robsaric.com copy deck
 
+## Essay revisions, 2026-12-28
+
+[I want my analog life back.](../src/content/notes/2026-10-18-building-with-ai-and-life-beyond-the-feed.md) asks who gets the time saved by AI. The workplace comparison describes an association. It cannot establish what caused the change in focus time.
+
+[My tap water has brand guidelines.](../src/content/notes/you-dont-have-to-brand-everything.md) keeps the Tap Water story and gives buyers an example to try in a demo. Both revisions keep their original addresses and publication dates. Earlier descriptions below are historical.
+
 ## Field notes, 2026-12-24
 
 [You don’t have to brand everything (and buyers shouldn’t fall for it when we do)](../src/content/notes/you-dont-have-to-brand-everything.md) is the Digital days essay at `/writing/you-dont-have-to-brand-everything/`. The revised essay connects Tap Water, virtual restaurants and AI cover letters to a buyer’s decision about whose example to use in a software demo. Sources appear alongside the claims. The historical Now strip remains retired.
