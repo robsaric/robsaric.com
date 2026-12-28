@@ -1,7 +1,7 @@
 ---
 title: "I want my analog life back."
-summary: "If the software I build saves you an hour, I’d like you to have a say in where that hour goes."
-description: "Rob Saric on counting the time a team spends checking AI’s work and keeping some of the time it saves for an evening away from the screen."
+summary: "Say AI saves me half an hour on a proposal. Which half hour?"
+description: "Rob Saric on the work he’d hand over to AI, how we develop judgment and why a QR code in a children’s book bothers him."
 type: "Field note"
 date: 2026-10-18
 updated: 2026-12-28
@@ -10,58 +10,60 @@ stage: -1
 draft: false
 ---
 
-At 1.25× speed, I can get through an hour-long podcast in 48 minutes.
+If it’s the half hour I spend trying to get the last two lines to fit on the previous page, AI can have it. If it’s the half hour I would’ve spent thinking about what I should recommend to you, I think we’ve both been shortchanged.
 
-I’m out for a walk. What am I in such a hurry for?
+One of the reasons I build software with AI is that I’d like you to be able to get home a little earlier. I’d like to get home a little earlier myself. So far, I’ve figured out how to finish a proposal faster, start another one and get home at exactly the same time.
 
-If I start another episode, all I’ve done is squeeze a little more into the same walk. I do the same thing at work with AI. I can finish a proposal faster, start another one and get home at exactly the same time.
+And when I do get home, I’d like to be able to sit down and read a book with my kids without spending the first few pages thinking about your proposal.
 
-Who gets those twelve minutes?
+[David Brooks](https://www.theatlantic.com/ideas/2026/06/ai-open-ai-anthropic/687689/) wrote about an [ActivTrak study](https://www.activtrak.com/resources/state-of-the-workplace/) in The Atlantic. The researchers compared how 10,584 people spent their time in the 180 days before and after they started using AI. Time spent on email more than doubled. So did time spent on chat and messaging.
 
-## Who checks the email?
+[Daily focus time fell 9%](https://www.activtrak.com/news/state-of-the-workplace-ai-accelerating-work/) among AI users and barely changed for people who didn’t use it. That comparison can’t tell us why.
 
-Say I finish a call and ask AI to write the follow-up. My notes say “Quote Friday?” The email says, “I’ll have the quote to you by Friday.”
+I could relate to something [researchers at UC Berkeley](https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-work-intensification-study/) noticed over eight months at a tech company. People were sending prompts over lunch. I can see myself doing that. I might as well get something going while I eat. Of course, now I’ve got something to check halfway through lunch.
 
-Was I supposed to send it, or was the customer getting a quote from somebody else and calling me back?
+## Could you automate this for me?
 
-I was on the call. I can probably clear that up in a few seconds. If I hand the draft to someone else on my team, they have to come looking for me. I can write a lot of emails that way and feel pretty good about how much time I’m saving.
+Let’s say someone on your team spends Friday afternoon putting a report together for you. You give me a call to see if I can automate it.
 
-[Cory Doctorow has a name for this arrangement](https://pluralistic.net/2025/12/05/pop-that-bubble/). A “reverse centaur” is what you get when you buy a machine to help a person do a job and wind up giving the person a job helping the machine.
+Somewhere in that conversation I hope I’d have the sense to ask you, “What did you do on Monday after you read Friday’s report?”
 
-In its [2026 workplace report](https://www.activtrak.com/resources/state-of-the-workplace/), ActivTrak compared how 10,584 people spent their time in the 180 days before and after they started using AI. Time spent on email more than doubled. So did time spent on chat and messaging.
+Maybe you made a decision based on one number. Maybe you haven’t opened the attachment in six months.
 
-The report also found that daily focus time fell 9% among AI users and barely changed among people who didn’t use AI. That comparison alone can’t tell us what caused the drop.
+If I get off the phone and ask AI to write a proposal to automate your report, I’ve already made a decision on your behalf. You’re keeping the report.
 
-I keep thinking about the people in [UC Berkeley’s eight-month study at a U.S. tech company](https://newsroom.haas.berkeley.edu/magazine/fall-2026/ai-work-intensification-study/) who started sending prompts over lunch. It only takes a second to get something going while you eat. When do you read what it came back with?
+[Two researchers at Wharton](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646) gave people reasoning problems and let them ask AI for help. They’d set it up to give the wrong answer some of the time. In their first experiment, when people asked for help and got a wrong answer, they went along with it about four times out of five.
 
-## What I’d keep on paper
+What bothers me about my proposal is that every word of it could be accurate and I’d still have missed the most important question.
 
-I used to take notes on an iPad. I went back to paper. I can jot down a line and keep listening to the person across from me. When I look down again, the only thing asking for my attention is the line I wrote.
+I think about how many lousy decisions I had to make to develop whatever judgment I have today. I’d hate to spend the next few years asking somebody on my team to check AI’s recommendations, then complain that they haven’t developed the judgment to make one of their own.
 
-Before I ask AI to help with a proposal, I want to be able to write down what I think we should do and why. For that follow-up email, I’d settle for writing down who’s sending the quote.
+## Why I went back to paper
 
-If you run a small team, pick one job you bought an AI tool to help with. Sit down with the person who finishes it. How long did the job take before? Add up the time everyone spends on it now, including the calls to clear things up and the work of checking and fixing the draft.
+I used to take notes on an iPad. I went back to a notebook because I can jot something down while you’re talking and keep listening. When I look down again, the only thing asking for my attention is the line I wrote.
 
-If you’re still ahead, give the person who does the work a say in what happens next.
+In [a small study at MIT](https://arxiv.org/abs/2506.08872), people who used AI to write an essay had trouble quoting what they’d just written. It made me wonder how much of a proposal I could explain to you with my laptop closed.
 
-> If this gives you half an hour back, what would you like to do with it?
+Before I open a chat, I want to be able to finish one sentence on paper.
 
-## What’s an analog night?
+> If this were my business, I’d … because …
 
-I’d take my half hour after dinner. An analog night is an evening when I let myself be out of touch for a while. I’d like to be a little harder to reach and a whole lot easier to interrupt.
+If I get stuck on the “because,” there’s a good chance I need to call you back.
 
-It’s why a QR code in a children’s book bothers me. I’ve got the book open, I’m sitting with my kids and somebody’s gone to the trouble of giving me a reason to pick up my phone.
+Now, if you do need that one number on Monday, by all means let’s have the software pull it for you. A month later, go sit with the person who used to put the report together. What did they get to stop doing? How much of Friday afternoon goes into checking the number and chasing down mistakes?
 
-It never occurs to me to read the story at 1.25× speed.
+[Cory Doctorow calls it a reverse centaur](https://pluralistic.net/2025/12/05/pop-that-bubble/) when you buy a machine to help somebody do their job and end up giving them a job helping the machine.
 
-When I was growing up in Windsor, my dad worked midnights. He’d come home and make breakfast for the two of us before school. I think about those mornings when I hear somebody talk about saving half an hour at work. Sometimes the person who gets the most out of that half hour is sitting across the table from you.
+If you’ve actually freed up some of their afternoon, let them have a say in what they do with it.
 
-That’s what I miss about the ’90s. We spent a lot of time together without having anything in particular to talk about.
+## Digital days. Analog nights.
 
-Some nights I just want a long walk. No podcast. If I think of something I should look up, I try to keep walking. Silence takes practice. I’d like to be bored for a bit and be perfectly fine with it.
+I’d take some of mine after dinner. That’s when I’d like to be a little harder to reach and a whole lot easier to interrupt.
 
-And if I walk past your house with my earbuds in, how likely are you to stop me for a chat?
+It’s why a QR code in a children’s book bugs me as much as it does. I’ve put my phone away, I’m sitting with my kids, we’ve got the book open and somebody’s gone to the trouble of giving me a reason to go get my phone.
 
-Try it one evening this week. Leave the earbuds at home. Ask a neighbour if they feel like coming along.
+When I was growing up in Windsor, my dad worked midnights. He’d come home and make breakfast for the two of us before I went to school. I think about those mornings a lot more now that I’m a dad. Sometimes the person who gets the most out of that half hour is sitting across the table from you.
 
-If you stop to talk to somebody and get home twelve minutes late, I’d say you spent those twelve minutes pretty well.
+That’s the part of my analog life I want back.
+
+The next time you save half an hour, try leaving your phone in the other room when you get home. Somebody else might have plans for that half hour.

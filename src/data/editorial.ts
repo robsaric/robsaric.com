@@ -17,7 +17,7 @@ export const EDITORIAL = {
     newsletterShort: 'By email',
     excerpts: {
       '/writing/you-dont-have-to-brand-everything/': 'I still can’t sell you a can. If I’m selling you software, you should get to pick the demo.',
-      '/writing/i-want-my-analog-life-back/': 'At 1.25× speed, I can finish an hour-long podcast in 48 minutes. I’m out for a walk. What am I in such a hurry for?',
+      '/writing/i-want-my-analog-life-back/': 'Say AI saves me half an hour on a proposal. Which half hour?',
       '/writing/what-should-a-dashboard-do/': 'I built a dashboard that clinic owners liked showing off to their friends. It didn’t do much to help them run the clinic.',
       '/writing/help-me-know-what-to-ask-next/': 'I built the software equivalent of a video store with every movie and no Staff Picks shelf.',
     },
@@ -204,7 +204,7 @@ export const EARLIER_WRITING = [
 // is unavailable in this build, including when the chosen essay is a draft.
 export const NEXT_READS: Record<string, readonly { href: string; reason: string }[]> = {
   '/writing/you-dont-have-to-brand-everything/': [
-    { href: '/writing/i-want-my-analog-life-back/', reason: 'Why am I trying to get through a podcast faster when I’m out for a walk?' },
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'If you asked me to automate a report, what should I ask you before I quote you a price?' },
   ],
   '/writing/help-me-know-what-to-ask-next/': [
     { href: '/writing/what-should-a-dashboard-do/', reason: 'Once you decide what needs attention, how do you learn whether the work helped?' },
@@ -225,7 +225,7 @@ export const NEXT_READS: Record<string, readonly { href: string; reason: string 
     { href: '/archive/great-systems-need-to-create-flow/', reason: 'Designing systems around the people who use them.' },
   ],
   '/archive/great-systems-need-to-create-flow/': [
-    { href: '/writing/i-want-my-analog-life-back/', reason: 'What happens when I leave the earbuds at home and let a walk take as long as it takes?' },
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'Why I went back to taking notes on paper.' },
     { href: '/archive/building-a-startup-requires-self-awareness/', reason: 'Looking more closely at our own limits as builders.' },
   ],
   // Added 2026-11-14 for the archive posts that appear most in search, by
@@ -237,7 +237,7 @@ export const NEXT_READS: Record<string, readonly { href: string; reason: string 
     { href: '/writing/i-want-my-analog-life-back/', reason: 'What should the tools we build give back to the people who use them?' },
   ],
   '/archive/entering-beast-mode/': [
-    { href: '/writing/i-want-my-analog-life-back/', reason: 'Why I want a few evenings when I have nothing planned.' },
+    { href: '/writing/i-want-my-analog-life-back/', reason: 'Why I can finish a proposal faster and still get home at the same time.' },
     { href: '/archive/building-a-startup-requires-self-awareness/', reason: 'Looking more closely at our own limits as builders.' },
   ],
   '/archive/great-coders-are-artists/': [
