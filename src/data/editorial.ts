@@ -16,7 +16,7 @@ export const EDITORIAL = {
     newsletter: 'Get essays by email',
     newsletterShort: 'By email',
     excerpts: {
-      '/writing/you-dont-have-to-brand-everything/': 'I still can’t sell you a can. If I’m selling you software, you should get to pick the demo.',
+      '/writing/you-dont-have-to-brand-everything/': 'My three-word reply came with a website.',
       '/writing/i-want-my-analog-life-back/': 'Say AI saves me half an hour on a proposal. Which half hour?',
       '/writing/what-should-a-dashboard-do/': 'I built a dashboard that clinic owners liked showing off to their friends. It didn’t do much to help them run the clinic.',
       '/writing/help-me-know-what-to-ask-next/': 'I built the software equivalent of a video store with every movie and no Staff Picks shelf.',
