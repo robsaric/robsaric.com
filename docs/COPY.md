@@ -1,5 +1,9 @@
 # robsaric.com copy deck
 
+## Branding essay, 2026-12-29
+
+[I promise you, you don’t have to brand everything](../src/content/notes/you-dont-have-to-brand-everything.md) opens with the LinkedIn exchange and the Everything™ screenshot. It asks what changed for customers after they bought a product. The original December 24 publication date and Writing address stay the same.
+
 ## Essay revisions, 2026-12-28
 
 [I want my analog life back.](../src/content/notes/2026-10-18-building-with-ai-and-life-beyond-the-feed.md) asks who gets the time saved by AI. The workplace comparison describes an association. It cannot establish what caused the change in focus time.
